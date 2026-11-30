@@ -36,7 +36,7 @@ async function handle(ev: any) {
   if (ev.type === "follow") {
     const m = await one("select id from meisou.members where line_user_id=$1", [uid]);
     if (m) return reply(rt, "おかえりなさい。会員サイトとつながっています。\n\n" + HELP);
-    return reply(rt, `くう公式LINEへようこそ。\n\n会員の方は、会員サイトのマイページに出る「6けたのコード」をここに送ってください。LINEと会員サイトがつながります。\n\nマイページ：${SITE.url}/app/account`);
+    return reply(rt, `くう公式LINEへようこそ。\n\n会員サイト（無料登録もOK）のマイページに出る「6けたのコード」をここに送ってください。LINEと会員サイトがつながって、瞑想の記録やお知らせが届くようになります。\n\nマイページ：${SITE.url}/app/account\nまだの方は無料登録から：${SITE.url}/join-free`);
   }
   if (ev.type !== "message" || ev.message?.type !== "text") return;
   const raw = String(ev.message.text || "").trim();
@@ -54,8 +54,8 @@ async function handle(ev: any) {
 
   const m = await one<{ id: string; name: string; status: string; is_admin: boolean }>(
     "select id, name, status, is_admin from meisou.members where line_user_id=$1", [uid]);
-  if (!m) return reply(rt, `まだ会員サイトとつながっていません。\n会員の方は、マイページに出る6けたのコードをここに送ってください。\n${SITE.url}/app/account\n\nくう（KUU）について：${SITE.url}`);
-  if (m.status !== "active" && !m.is_admin) return reply(rt, `退会済みのため、この機能は使えません。また始めるときはこちらから：${SITE.url}`);
+  if (!m) return reply(rt, `まだ会員サイトとつながっていません。\nマイページに出る6けたのコードをここに送ってください。\n${SITE.url}/app/account\n\nまだ登録していない方は無料登録から：${SITE.url}/join-free`);
+  if (m.status !== "active" && m.status !== "free" && !m.is_admin) return reply(rt, `退会済みのため、この機能は使えません。また始めるときはこちらから：${SITE.url}`);
 
   // 瞑想の記録
   if (/^(瞑想|めいそう)/.test(t) && !/^(瞑想|めいそう)(の)?(質問|しつもん)/.test(t)) {
