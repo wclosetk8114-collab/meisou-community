@@ -1,5 +1,6 @@
 import Timer from "@/components/Timer";
 import DragonCard from "@/components/DragonCard";
+import LineLink from "@/components/LineLink";
 import { MOODS } from "@/lib/moods";
 import { requireUser } from "@/lib/auth";
 import { myStats } from "@/lib/stats";
@@ -45,6 +46,7 @@ export default async function Meditate() {
               })}
             </div>
           </div>
+          <LineLink memberId={m.id} back="/app/meditate" />
           <div className="card" style={{ marginTop: 16 }}>
             <h3>今日瞑想した人（{new Set(feed.map((f) => f.name)).size}人）</h3>
             <div className="feed">
