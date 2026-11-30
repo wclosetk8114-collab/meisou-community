@@ -55,7 +55,7 @@ export async function deleteTogether(fd: FormData) {
 }
 
 export async function askQuestion(fd: FormData) {
-  const m = await requireMember();
+  const m = await requireUser();
   const question = String(fd.get("question") || "").trim().slice(0, 1000);
   if (!question) redirect("/app/qa?e=" + encodeURIComponent("質問を書いてください"));
   const cnt = await one<{ c: string }>("select count(*) c from meisou.questions where member_id=$1 and created_at > now() - interval '1 day'", [m.id]);

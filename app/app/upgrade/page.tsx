@@ -10,7 +10,7 @@ export default async function Upgrade() {
       <p className="en">MEMBERSHIP</p>
       <h1 style={{ fontSize: 28 }}>ここから先は、くう会員のページです</h1>
       <div className="card" style={{ textAlign: "center" }}>
-        <p className="muted">一緒に瞑想・会員だけの音声・月1思想講座・つっちーAIへの質問・会員オープンチャット</p>
+        <p className="muted">一緒に瞑想・会員だけの音声・月1思想講座・会員オープンチャット</p>
         <p className="price">{yen(SITE.monthly)}<small>／月（税込）</small></p>
         <p><span className="tag gold">最初の1ヶ月は無料</span></p>
         <a href={joinHref()} className="btn gold">初月無料で会員になる</a>

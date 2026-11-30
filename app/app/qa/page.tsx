@@ -1,4 +1,4 @@
-import { requireMember } from "@/lib/auth";
+import { requireUser } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { askQuestion } from "@/app/actions/member";
 import Answer from "@/components/Answer";
@@ -7,7 +7,7 @@ export const maxDuration = 60;
 
 export default async function QA({ searchParams }: { searchParams: Promise<{ e?: string; ok?: string }> }) {
   const { e, ok } = await searchParams;
-  const m = await requireMember();
+  const m = await requireUser();
   const mine = await q<any>("select question, answer, refs, by_ai, to_char(created_at at time zone 'Asia/Tokyo','MM.DD') d, to_char(answered_at at time zone 'Asia/Tokyo','MM.DD') ad from meisou.questions where member_id=$1 order by created_at desc limit 20", [m.id]);
   const pub = await q<any>("select question, answer, refs, by_ai, to_char(answered_at at time zone 'Asia/Tokyo','MM.DD') ad from meisou.questions where is_public and answer<>'' and member_id<>$1 order by answered_at desc limit 50", [m.id]);
   return (

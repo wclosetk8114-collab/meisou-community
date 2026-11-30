@@ -12,7 +12,7 @@ export default async function JoinFree({ searchParams }: { searchParams: Promise
         <div className="card">
           <p className="en">FREE</p>
           <h1 style={{ fontSize: 26 }}>無料登録</h1>
-          <p className="muted">お金はかかりません。メディアの記事が全部読めて、瞑想の記録と育つ竜もずっと残せます。</p>
+          <p className="muted">お金はかかりません。メディアの記事が全部読めて、つっちーAIに質問もできて、瞑想の記録と育つ竜もずっと残せます。</p>
           {e && <p className="err">{e}</p>}
           <form action={signupFree}>
             <label>お名前（ニックネームでOK）</label>

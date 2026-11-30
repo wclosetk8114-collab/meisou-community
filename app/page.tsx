@@ -16,7 +16,7 @@ const compare: [string, boolean, boolean, boolean, boolean][] = [
   ["一緒に瞑想する仲間・募集", false, true, false, true],
   ["会員だけの音声（ガイド瞑想など）", false, true, false, true],
   ["月1回 思想講座（ライブ＋録画）", false, true, false, true],
-  ["つっちーAIに質問", false, true, false, true],
+  ["つっちーAIに質問（無料登録で）", true, true, false, true],
   ["LINEで毎日のお知らせ・記録", false, true, false, true],
   ["会員向けオープンチャット", false, true, false, true],
   ["瞑想 動画講座（全10回）", false, false, true, true],
@@ -62,7 +62,7 @@ export default function Home() {
                 <h3 style={{ margin: "4px 0" }}>無料</h3>
                 <p className="price" style={{ fontSize: 34 }}>0円</p>
                 <p className="muted">まずは雰囲気を知りたい人へ。イベントや最新情報が届きます。<br /><b>つっちーのラジオ</b>も聞けます。瞑想のこと、瞑想を通じた自分との向き合い方、感情の捉え方や手放し方を話しています。</p>
-                <p className="muted" style={{ fontSize: 13 }}>瞑想タイマーは登録なしで使えます。名前とメールだけの無料登録で、メディアの記事が全部読めて、記録と竜も残せます。</p>
+                <p className="muted" style={{ fontSize: 13 }}>瞑想タイマーは登録なしで使えます。名前とメールだけの無料登録で、メディアの記事が全部読めて、つっちーAIに瞑想の質問もできて、記録と竜も残せます。</p>
                 <a href="/try" className="btn small">無料で瞑想する</a>
                 <a href={SITE.freeOpenchat} target="_blank" rel="noreferrer" className="btn small ghost" style={{ marginTop: 8 }}>オープンチャットに参加</a>
               </div>
