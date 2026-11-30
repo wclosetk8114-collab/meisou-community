@@ -26,11 +26,11 @@ async function api(path: string, payload: any) {
 export const reply = (replyToken: string, ...msgs: string[]) => api("reply", { replyToken, messages: msgs.slice(0, 5).map(text) });
 export const push = (to: string, ...msgs: string[]) => api("push", { to, messages: msgs.slice(0, 5).map(text) });
 
-/** 有効な会員でLINEをつないでいる人全員に送る（500人ずつ） */
+/** 会員（有料・無料登録）でLINEをつないでいる人全員に送る（500人ずつ） */
 export async function pushToMembers(msg: string, onlyIds?: string[]) {
   if (!lineReady()) return 0;
   const rows = await q<{ line_user_id: string }>(
-    `select line_user_id from meisou.members where line_user_id is not null and (status='active' or is_admin)
+    `select line_user_id from meisou.members where line_user_id is not null and (status in ('active','free') or is_admin)
      ${onlyIds ? "and id = any($1)" : ""}`, onlyIds ? [onlyIds] : []);
   const ids = rows.map((r) => r.line_user_id);
   for (let i = 0; i < ids.length; i += 500) await api("multicast", { to: ids.slice(i, i + 500), messages: [text(msg)] });
