@@ -75,8 +75,6 @@ async function handle(ev: any) {
   if (qm) {
     const question = qm[2].trim().slice(0, 1000);
     if (!question) return reply(rt, "「質問」のあとに続けて書いてください。\n例：質問 瞑想中に眠くなります");
-    const cnt = await one<{ c: string }>("select count(*) c from meisou.questions where member_id=$1 and created_at > now() - interval '1 day'", [m.id]);
-    if (Number(cnt?.c || 0) >= 5) return reply(rt, "質問は1日5件までです。また明日どうぞ。");
     const row = await one<{ id: string }>("insert into meisou.questions (member_id, question, is_public) values ($1,$2,false) returning id", [m.id, question]);
     try {
       const a = await answerWithAI(question);
