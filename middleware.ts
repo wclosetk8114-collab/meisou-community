@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 // 公開日（lib/site.ts の releaseAt と同じ）
-const RELEASE_AT = Date.parse("2026-12-01T00:00:00+09:00");
+const RELEASE_AT = Date.parse("2026-12-01T09:00:00+09:00");
 // 期間限定の先行オープン（11/28 23:59まで）
 const PREOPEN_END = Date.parse("2026-11-29T00:00:00+09:00");
 const GATED = ["/", "/course", "/signup", "/try", "/join-free", "/media"];
