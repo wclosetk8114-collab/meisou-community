@@ -32,7 +32,7 @@ export const SITE = {
     { name: "Substack", url: "https://chiho8114.substack.com" },
   ],
   // 公開日（この日時まではトップが「Coming soon」になる。?preview=kuu で中を確認できる）
-  releaseAt: "2026-12-01T00:00:00+09:00",
+  releaseAt: "2026-12-01T09:00:00+09:00",
   url: "https://meisou-community.vercel.app",
 };
 export const joinHref = () => SITE.payLink || "/signup";
