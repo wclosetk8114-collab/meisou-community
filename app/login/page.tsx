@@ -22,8 +22,14 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
             <div className="spacer" />
             <button className="btn" style={{ width: "100%" }}>ログインする</button>
           </form>
-          <p className="muted" style={{ marginTop: 18 }}>
-            はじめての方は <a href={joinHref()}>会員になる</a>　／　パスワードを忘れたら<a href={SITE.line} target="_blank" rel="noreferrer">くう公式LINE</a>へ
+        </div>
+        <div className="card" style={{ marginTop: 16 }}>
+          <p className="en">FREE</p>
+          <h2 style={{ fontSize: 20, margin: "4px 0 8px" }}>はじめての方は、無料登録から</h2>
+          <p className="muted" style={{ margin: "0 0 14px" }}>お名前とメールアドレスだけ。瞑想の記録・育つ竜・記事の全文が使えるようになります。</p>
+          <Link href="/join-free" className="btn gold" style={{ width: "100%" }}>無料で登録する</Link>
+          <p className="muted" style={{ marginTop: 14 }}>
+            有料会員になる方は <a href={joinHref()}>こちら</a>　／　パスワードを忘れたら<a href={SITE.line} target="_blank" rel="noreferrer">くう公式LINE</a>へ
           </p>
         </div>
       </main>
