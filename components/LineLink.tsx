@@ -2,10 +2,11 @@ import { one } from "@/lib/db";
 import { SITE } from "@/lib/site";
 import { createLineCode, unlinkLine, toggleRemind } from "@/app/actions/member";
 
-export default async function LineLink({ memberId }: { memberId: string }) {
+export default async function LineLink({ memberId, back = "/app/account" }: { memberId: string; back?: string }) {
   const r = await one<{ line_user_id: string | null; line_link_code: string | null; valid: boolean; line_remind: boolean }>(
     "select line_user_id, line_link_code, (line_code_expires > now()) as valid, line_remind from meisou.members where id=$1", [memberId]);
   const linked = !!r?.line_user_id;
+  const Back = () => <input type="hidden" name="back" value={back} />;
   return (
     <div className="card" id="line" style={{ marginTop: 16 }}>
       <p className="label" style={{ marginBottom: 4 }}>LINE</p>
@@ -13,10 +14,10 @@ export default async function LineLink({ memberId }: { memberId: string }) {
       {linked ? (
         <>
           <p className="ok" style={{ margin: "8px 0" }}>つながっています</p>
-          <p className="muted">LINEで「瞑想した」と送ると記録、「質問 〜」でつっちーAIが答えます。思想講座の前日・新しい記事や音声もLINEに届きます。</p>
+          <p className="muted">LINEで「瞑想した」と送ると記録、「記録」で続いた日数、「質問 〜」でつっちーAIが答えます。お知らせもLINEに届きます。</p>
           <div className="row">
-            <form action={toggleRemind}><button className="btn small ghost">{r?.line_remind ? "毎晩のお知らせを止める" : "毎晩のお知らせを受け取る"}</button></form>
-            <form action={unlinkLine}><button className="btn small ghost">つながりを解除</button></form>
+            <form action={toggleRemind}><Back /><button className="btn small ghost">{r?.line_remind ? "毎晩のお知らせを止める" : "毎晩のお知らせを受け取る"}</button></form>
+            <form action={unlinkLine}><Back /><button className="btn small ghost">つながりを解除</button></form>
           </div>
           <p className="muted" style={{ marginTop: 8 }}>毎晩のお知らせ：{r?.line_remind ? "受け取る（21時・まだの日だけ）" : "止めている"}</p>
         </>
@@ -30,7 +31,7 @@ export default async function LineLink({ memberId }: { memberId: string }) {
       ) : (
         <>
           <p className="muted">つなぐと、毎日の瞑想のお知らせ・記録・質問・新しい記事のお届けがLINEでできるようになります。</p>
-          <form action={createLineCode}><button className="btn small">つなぐためのコードを出す</button></form>
+          <form action={createLineCode}><Back /><button className="btn small">つなぐためのコードを出す</button></form>
         </>
       )}
     </div>
