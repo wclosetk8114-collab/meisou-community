@@ -1,6 +1,8 @@
 import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import Intro from "@/components/Intro";
+import Dragon from "@/components/Dragon";
+import { DRAGON_STAGES, EGGS } from "@/lib/dragon";
 import { SITE, yen, joinHref, freeCampaign } from "@/lib/site";
 
 
@@ -71,6 +73,30 @@ export default function Home() {
               </a>
             </div>
             {campaign && <p style={{ marginTop: 18 }}><a href="/join-free" className="btn gold">会員の機能を無料ではじめる</a></p>}
+          </div>
+        </section>
+
+        <section className="section" style={{ paddingTop: 20 }}>
+          <div className="wrap" style={{ textAlign: "center" }}>
+            <p className="label" style={{ justifyContent: "center" }}>My dragon</p>
+            <h2 style={{ fontSize: 26 }}>瞑想して記録するほど、あなたの竜が育つ</h2>
+            <p className="muted">はじめは、ひとつの卵から。瞑想した時間がたまるほど、卵がかえって、少しずつ大きくなります。<br />卵は5色から選べて、名前もあなたがつけられます。</p>
+            <div className="dg-grow">
+              {DRAGON_STAGES.map((s) => (
+                <div key={s.key} className="dg-grow-item">
+                  <Dragon stage={s.key} size={110} />
+                  <b>{s.name}</b>
+                  <span className="muted">{s.min === 0 ? "スタート" : `合計${s.min}分〜`}</span>
+                </div>
+              ))}
+            </div>
+            <div className="dg-eggs">
+              {EGGS.map((e) => (
+                <div key={e.key}><Dragon stage="egg" egg={e.key} size={56} /><span className="muted">{e.name.replace("の卵", "")}</span></div>
+              ))}
+            </div>
+            <p style={{ marginTop: 18 }}><a href="/try" className="btn">登録なしで、卵を育てはじめる</a></p>
+            <p className="muted" style={{ fontSize: 12.5 }}>無料登録すると、記録と竜がどの端末でも残ります。</p>
           </div>
         </section>
 
