@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AdminAccess from "@/components/AdminAccess";
 import { requireAdmin } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { SITE, yen } from "@/lib/site";
@@ -8,7 +9,7 @@ import { Questions, Knowledge } from "@/components/AdminQA";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const TABS = [["members", "会員"], ["posts", "記事・音声"], ["live", "思想講座"], ["lessons", "動画講座"], ["questions", "質問"], ["knowledge", "参考資料"]];
+const TABS = [["access", "アクセス"], ["members", "会員"], ["posts", "記事・音声"], ["live", "思想講座"], ["lessons", "動画講座"], ["questions", "質問"], ["knowledge", "参考資料"]];
 
 export default async function Admin({ searchParams }: { searchParams: Promise<{ tab?: string; e?: string; ok?: string; edit?: string }> }) {
   await requireAdmin();
@@ -24,6 +25,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       </header>
       <main className="wrap" style={{ padding: "24px 16px 80px" }}>
         {e && <p className="err">{e}</p>}{ok && <p className="ok">{ok}</p>}
+        {tab === "access" && <AdminAccess />}
         {tab === "members" && <Members />}
         {tab === "posts" && <Posts edit={edit} />}
         {tab === "live" && <Live edit={edit} />}
