@@ -2,6 +2,7 @@ import { verifyLine, reply } from "@/lib/line";
 import { q, one } from "@/lib/db";
 import { myStats } from "@/lib/stats";
 import { answerWithAI } from "@/lib/knowledge";
+import { linkUrl } from "@/lib/linelink";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +19,10 @@ const HELP = `くう公式LINEでできること
 ・毎晩21時、まだの日だけお知らせが届きます
 
 会員サイト：${SITE.url}/app/meditate`;
+
+/** まだつながっていない人へ：ログイン（または無料登録）でつなぐリンク */
+const LINK_MSG = (uid: string, head: string) =>
+  `${head}\n\n下のリンクを開いて、会員サイトのメールアドレスとパスワードでログインすると、LINEとつながります。まだ登録していない方は、同じページから無料登録できます。\n\n${linkUrl(uid)}\n（30分有効）\n\nあとでつなぐこともできます。そのときは「連携」と送ってください。`;
 
 const z2h = (s: string) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 
@@ -39,17 +44,17 @@ async function handle(ev: any) {
   if (ev.type === "follow") {
     const m = await one("select id from meisou.members where line_user_id=$1", [uid]);
     if (m) return reply(rt, "おかえりなさい。会員サイトとつながっています。\n\n" + HELP);
-    return reply(rt, `くう公式LINEへようこそ。\n\n会員サイト（無料登録もOK）の「今日の瞑想」ページに出る「6けたのコード」をここに送ってください。LINEと会員サイトがつながって、瞑想の記録やお知らせが届くようになります。\n\n${SITE.url}/app/meditate#line\nまだの方は無料登録から：${SITE.url}/join-free`);
+    return reply(rt, LINK_MSG(uid, "くう公式LINEへようこそ。"));
   }
   if (ev.type !== "message" || ev.message?.type !== "text") return;
   const raw = String(ev.message.text || "").trim();
   const t = z2h(raw);
 
-  // 6けたのコード → つなぐ
+  // 6けたのコード → つなぐ（会員サイトから出したコード。前からの方法も使える）
   if (/^\d{6}$/.test(t)) {
     const m = await one<{ id: string; name: string }>(
       "select id, name from meisou.members where line_link_code=$1 and line_code_expires > now()", [t]);
-    if (!m) return reply(rt, "コードが見つからないか、期限が切れています。会員サイトでもう一度コードを出してください。");
+    if (!m) return reply(rt, "コードが見つからないか、期限が切れています。\n「連携」と送ると、ログインしてつなぐリンクが届きます。");
     await q("update meisou.members set line_user_id=null where line_user_id=$1", [uid]);
     await q("update meisou.members set line_user_id=$1, line_link_code=null, line_code_expires=null where id=$2", [uid, m.id]);
     return reply(rt, `${m.name}さん、会員サイトとつながりました。\n\n` + HELP);
@@ -57,7 +62,19 @@ async function handle(ev: any) {
 
   const m = await one<{ id: string; name: string; status: string; is_admin: boolean }>(
     "select id, name, status, is_admin from meisou.members where line_user_id=$1", [uid]);
-  if (!m) return reply(rt, `まだ会員サイトとつながっていません。\n「今日の瞑想」ページに出る6けたのコードをここに送ってください。\n${SITE.url}/app/meditate#line\n\nまだ登録していない方は無料登録から：${SITE.url}/join-free`);
+
+  // パスワードを忘れた
+  if (/^(パスワード|ぱすわーど)/.test(t)) {
+    return reply(rt, "パスワードを忘れた方は、このトークに「登録したメールアドレス」を書いて送ってください。つっちーが確認して、ご案内します。");
+  }
+
+  // 連携（いつでもつなげる）
+  if (/^(連携|れんけい|つなぐ|ログイン)$/.test(t)) {
+    if (m) return reply(rt, `${m.name}さんの会員サイトと、すでにつながっています。\n\n別のアカウントにつなぎ直す場合は、こちらから：\n${linkUrl(uid)}\n（30分有効）`);
+    return reply(rt, LINK_MSG(uid, "会員サイトとLINEをつなぎます。"));
+  }
+
+  if (!m) return reply(rt, LINK_MSG(uid, "まだ会員サイトとつながっていません。"));
   if (m.status !== "active" && m.status !== "free" && !m.is_admin) return reply(rt, `退会済みのため、この機能は使えません。また始めるときはこちらから：${SITE.url}`);
 
   // 瞑想の記録（記録した分だけ竜が育つ）
