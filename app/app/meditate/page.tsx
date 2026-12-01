@@ -1,15 +1,18 @@
 import Timer from "@/components/Timer";
 import DragonCard from "@/components/DragonCard";
 import LineLink from "@/components/LineLink";
+import ShareButtons from "@/components/ShareButtons";
 import { MOODS } from "@/lib/moods";
 import { requireUser } from "@/lib/auth";
 import { myStats } from "@/lib/stats";
+import { shareData } from "@/lib/share";
 import { q, one } from "@/lib/db";
 import { addChangeNote, deleteChangeNote } from "@/app/actions/member";
 
 export default async function Meditate() {
   const m = await requireUser();
   const s = await myStats(m.id);
+  const sh = await shareData(m.id).catch(() => null);
   const dg = await one<{ dragon_name: string | null; dragon_egg: string | null }>("select dragon_name, dragon_egg from meisou.members where id=$1", [m.id]).catch(() => null);
   const [y, mo] = s.today.split("-").map(Number);
   const first = new Date(Date.UTC(y, mo - 1, 1));
@@ -46,6 +49,10 @@ export default async function Meditate() {
               })}
             </div>
           </div>
+          {sh && s.totalMin > 0 && (
+            <ShareButtons text={sh.text} url={sh.url}
+              imageUrl={`/share/${m.id}/image?v=${s.totalMin}`} squareUrl={`/share/${m.id}/image?sq=1&v=${s.totalMin}`} />
+          )}
           <LineLink memberId={m.id} back="/app/meditate" />
           <div className="card" style={{ marginTop: 16 }}>
             <h3>今日瞑想した人（{new Set(feed.map((f) => f.name)).size}人）</h3>
