@@ -3,6 +3,7 @@ import { q, one } from "@/lib/db";
 import { myStats } from "@/lib/stats";
 import { answerWithAI } from "@/lib/knowledge";
 import { linkUrl } from "@/lib/linelink";
+import { dragonOf, eggOf, HATCH_MIN } from "@/lib/dragon";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -13,16 +14,43 @@ const DEFAULT_MIN = 10; // 「瞑想した」だけのときの分数
 const HELP = `くう公式LINEでできること
 
 ・「瞑想した」と送る → 今日の瞑想を記録（「瞑想した 15分」のように分数もOK。書かないときは${DEFAULT_MIN}分で記録）
-・記録した分だけ、会員サイトの竜が育ちます
-・「質問 〜」と送る → つっちーAIが答えます
+・記録した分だけ、竜が育ちます
+・「竜」と送る → いまの竜のようすを見る
 ・「記録」と送る → 続いた日数を確認
+・「質問 〜」と送る → つっちーAIが答えます
 ・毎晩21時、まだの日だけお知らせが届きます
 
 会員サイト：${SITE.url}/app/meditate`;
 
+/** 友だち追加したときのあいさつ */
+const WELCOME = `くう公式LINEへようこそ。
+
+毎日、瞑想で静けさにもどる。
+そこから、視座がひらく。
+
+「くう（KUU）」は、瞑想と思想の会員制コミュニティです。
+タイマーを押すだけの毎日の瞑想、瞑想するほど育つ竜、つっちーへの質問、思想講座などがあります。
+
+▼ くう（KUU）について
+${SITE.url}`;
+
 /** まだつながっていない人へ：ログイン（または無料登録）でつなぐリンク */
 const LINK_MSG = (uid: string, head: string) =>
   `${head}\n\n下のリンクを開いて、会員サイトのメールアドレスとパスワードでログインすると、LINEとつながります。まだ登録していない方は、同じページから無料登録できます。\n\n${linkUrl(uid)}\n（30分有効）\n\nあとでつなぐこともできます。そのときは「連携」と送ってください。`;
+
+/** 竜のようす（LINE用の文章） */
+async function dragonMsg(memberId: string, totalMin: number, beforeMin?: number) {
+  const r = await one<{ dragon_name: string | null; dragon_egg: string | null }>(
+    "select dragon_name, dragon_egg from meisou.members where id=$1", [memberId]).catch(() => null);
+  const d = dragonOf(totalMin);
+  const egg = eggOf(r?.dragon_egg);
+  const who = r?.dragon_name ? `「${r.dragon_name}」` : totalMin < HATCH_MIN ? egg.name : "あなたの竜";
+  const bar = "■".repeat(Math.round(d.progress * 10)) + "□".repeat(10 - Math.round(d.progress * 10));
+  const grew = beforeMin !== undefined && dragonOf(beforeMin).index < d.index;
+  const head = grew ? `🎉 ${who}が「${d.cur.name}」に育ちました！` : `🐉 ${who}のようす`;
+  const next = d.next ? `\n\nつぎの「${d.next.name}」まで あと${d.toNext}分\n${bar}` : "\n\nいちばん大きな姿まで育ちました。";
+  return `${head}\n\nいまの姿：${d.cur.name}\n${d.cur.text}${next}\n\n竜の姿を見る：${SITE.url}/app/meditate`;
+}
 
 const z2h = (s: string) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 
@@ -43,8 +71,8 @@ async function handle(ev: any) {
 
   if (ev.type === "follow") {
     const m = await one("select id from meisou.members where line_user_id=$1", [uid]);
-    if (m) return reply(rt, "おかえりなさい。会員サイトとつながっています。\n\n" + HELP);
-    return reply(rt, LINK_MSG(uid, "くう公式LINEへようこそ。"));
+    if (m) return reply(rt, WELCOME, "おかえりなさい。会員サイトとつながっています。\n\n" + HELP);
+    return reply(rt, WELCOME, LINK_MSG(uid, "LINEと会員サイトをつなぐと、ここで瞑想の記録や竜の成長が見られるようになります。"));
   }
   if (ev.type !== "message" || ev.message?.type !== "text") return;
   const raw = String(ev.message.text || "").trim();
@@ -81,14 +109,25 @@ async function handle(ev: any) {
   if (/^(瞑想|めいそう)/.test(t) && !/^(瞑想|めいそう)(の)?(質問|しつもん)/.test(t)) {
     const given = Number((t.match(/(\d+)\s*分/) || [])[1] || 0);
     const min = Math.min(180, given > 0 ? given : DEFAULT_MIN);
+    const before = await myStats(m.id);
     await q("insert into meisou.meditation_logs (member_id, day, minutes, note) values ($1,(now() at time zone 'Asia/Tokyo')::date,$2,'')", [m.id, min]);
     const s = await myStats(m.id);
-    return reply(rt, `記録しました（${min}分）。\n今日で${s.streak}日連続です。\n竜も育っています（合計${s.totalMin}分）。\n\n明日もまた、静けさにもどりましょう。\n${SITE.url}/app/meditate`);
+    return reply(rt,
+      `記録しました（${min}分）。\n今日で${s.streak}日連続です。\n\n明日もまた、静けさにもどりましょう。`,
+      await dragonMsg(m.id, s.totalMin, before.totalMin));
+  }
+
+  // 竜のようす
+  if (/^(竜|りゅう|ドラゴン|たまご|卵)$/.test(t)) {
+    const s = await myStats(m.id);
+    return reply(rt, await dragonMsg(m.id, s.totalMin));
   }
 
   if (/^(記録|きろく|日数)$/.test(t)) {
     const s = await myStats(m.id);
-    return reply(rt, `${m.name}さんの記録\n\n・連続：${s.streak}日\n・合計：${s.totalDays}日（${s.totalMin}分）\n・今日：${s.doneToday ? "できました" : "まだです"}`);
+    return reply(rt,
+      `${m.name}さんの記録\n\n・連続：${s.streak}日\n・合計：${s.totalDays}日（${s.totalMin}分）\n・今日：${s.doneToday ? "できました" : "まだです"}`,
+      await dragonMsg(m.id, s.totalMin));
   }
 
   // 質問 → つっちーAI
