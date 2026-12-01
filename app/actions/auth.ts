@@ -114,5 +114,5 @@ export async function signupFree(fd: FormData) {
   }
   await startSession(m!.id);
   const nextUrl = String(fd.get("next") || "");
-  redirect(/^\/media\/[0-9a-f-]{36}$/.test(nextUrl) ? nextUrl : "/app/meditate?welcome=1");
+  redirect(/^\/media\/[0-9a-f-]{36}$/.test(nextUrl) ? nextUrl : "/app/start");
 }

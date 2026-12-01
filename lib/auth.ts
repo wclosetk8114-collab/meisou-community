@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
 import { one } from "./db";
+import { freeCampaign } from "./site";
 
 const COOKIE = "hm_session";
 const secret = () => new TextEncoder().encode(process.env.SESSION_SECRET || "dev-secret-change-me");
@@ -39,7 +40,7 @@ export async function requireUser() {
 export async function requireMember() {
   const m = await currentMember();
   if (!m) redirect("/login");
-  if (m.status === "free" && !m.is_admin) redirect("/app/upgrade");
+  if (m.status === "free" && !m.is_admin && !freeCampaign()) redirect("/app/upgrade");
   if (m.status !== "active" && !m.is_admin) redirect("/left");
   return m;
 }

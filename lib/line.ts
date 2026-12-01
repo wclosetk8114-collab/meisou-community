@@ -1,3 +1,4 @@
+import { freeCampaign } from "./site";
 import crypto from "crypto";
 import { q } from "./db";
 
@@ -29,7 +30,7 @@ export const push = (to: string, ...msgs: string[]) => api("push", { to, message
 /** LINEをつないでいる会員全員に送る（500人ずつ）。paidOnly=true なら有料会員だけ */
 export async function pushToMembers(msg: string, onlyIds?: string[], paidOnly = false) {
   if (!lineReady()) return 0;
-  const statuses = paidOnly ? "('active')" : "('active','free')";
+  const statuses = paidOnly && !freeCampaign() ? "('active')" : "('active','free')";
   const rows = await q<{ line_user_id: string }>(
     `select line_user_id from meisou.members where line_user_id is not null and (status in ${statuses} or is_admin)
      ${onlyIds ? "and id = any($1)" : ""}`, onlyIds ? [onlyIds] : []);

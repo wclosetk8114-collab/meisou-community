@@ -4,6 +4,8 @@ export const SITE = {
   en: "KUU — MEDITATION COMMUNITY",
   tagline: "毎日、瞑想で静けさにもどる。そこから、視座がひらく。",
   monthly: 3980, // 税込・月額（期間限定価格）
+  // この日時まで、会員機能を無料登録だけで使える（キャンペーン）
+  freeUntil: "2027-01-01T00:00:00+09:00",
   course: 50000, // 税別
   courseTaxIn: 55000,
   lessonsCount: 10,
@@ -37,3 +39,6 @@ export const SITE = {
 };
 export const joinHref = () => SITE.payLink || "/signup";
 export const yen = (n: number) => n.toLocaleString("ja-JP") + "円";
+
+/** 無料キャンペーン中か（12/31まで、会員機能を無料登録で開放） */
+export const freeCampaign = () => Date.now() < Date.parse(SITE.freeUntil);

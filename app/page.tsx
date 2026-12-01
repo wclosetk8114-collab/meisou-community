@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import Intro from "@/components/Intro";
-import { SITE, yen, joinHref } from "@/lib/site";
+import { SITE, yen, joinHref, freeCampaign } from "@/lib/site";
 
 
 
@@ -26,6 +26,7 @@ const compare: [string, boolean, boolean, boolean, boolean][] = [
 
 
 export default function Home() {
+  const campaign = freeCampaign();
   return (
     <>
       <PublicHeader dark />
@@ -50,6 +51,29 @@ export default function Home() {
           <span className="scroll">SCROLL</span>
         </section>
 
+        <section className="section steps-band" style={{ paddingTop: 20 }}>
+          <div className="narrow" style={{ textAlign: "center" }}>
+            {campaign && <p className="preopen" style={{ marginBottom: 18 }}>オープン記念：12/31まで、会員の機能（通常{yen(SITE.monthly)}／月）がぜんぶ無料</p>}
+            <h2 style={{ fontSize: 24 }}>まずは、この2つに登録してください</h2>
+            <p className="muted">お知らせ・イベント・一緒に瞑想の声かけは、LINEに届きます。</p>
+            <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", marginTop: 16 }}>
+              <a href={SITE.line} target="_blank" rel="noreferrer" className="card" style={{ textDecoration: "none", color: "inherit" }}>
+                <p className="label" style={{ justifyContent: "center" }}><b>1</b> 公式LINE</p>
+                <h3 style={{ margin: "4px 0 6px" }}>くう公式LINEを友だち追加</h3>
+                <p className="muted" style={{ fontSize: 13 }}>毎晩の瞑想リマインド・新しい記事・講座のお知らせ</p>
+                <span className="btn small noarrow" style={{ background: "#06c755", borderColor: "#06c755" }}>友だち追加する</span>
+              </a>
+              <a href={SITE.freeOpenchat} target="_blank" rel="noreferrer" className="card" style={{ textDecoration: "none", color: "inherit" }}>
+                <p className="label" style={{ justifyContent: "center" }}><b>2</b> オープンチャット</p>
+                <h3 style={{ margin: "4px 0 6px" }}>くうのオープンチャットに参加</h3>
+                <p className="muted" style={{ fontSize: 13 }}>イベントの案内・みんなの瞑想のようす（匿名で入れます）</p>
+                <span className="btn small noarrow" style={{ background: "#06c755", borderColor: "#06c755" }}>参加する</span>
+              </a>
+            </div>
+            {campaign && <p style={{ marginTop: 18 }}><a href="/join-free" className="btn gold">会員の機能を無料ではじめる</a></p>}
+          </div>
+        </section>
+
         <Intro />
 
         <section id="plans" className="section" style={{ paddingTop: 20 }}>
@@ -69,9 +93,15 @@ export default function Home() {
               <div className="card" style={{ border: "1px solid var(--gold)" }}>
                 <p className="en">Member</p>
                 <h3 style={{ margin: "4px 0" }}>くう会員</h3>
+                {campaign ? (<>
+                  <p className="price" style={{ fontSize: 34 }}><s style={{ fontSize: 18, color: "var(--sub)", marginRight: 8 }}>{yen(SITE.monthly)}／月</s>0円</p>
+                  <p className="muted"><b style={{ color: "var(--gold)" }}>12/31まで、会員の機能がぜんぶ無料。</b>名前とメールの登録だけで使えます。1/1からは月額{yen(SITE.monthly)}（税込）です。</p>
+                  <a href="/join-free" className="btn">無料ではじめる</a>
+                </>) : (<>
                 <p className="price" style={{ fontSize: 34 }}><span className="tag gold" style={{ fontSize: 12, verticalAlign: "middle", marginRight: 8 }}>期間限定</span>{yen(SITE.monthly)}<small>／月（税込）</small></p>
                 <p className="muted"><b style={{ color: "var(--gold)" }}>最初の1ヶ月は無料。</b>2ヶ月目から1日あたり約{Math.round(SITE.monthly / 30)}円。毎日、静けさにもどる習慣をつくりたい人へ。会費の一部は寄付にあてます。</p>
                 <a href={joinHref()} className="btn">初月無料ではじめる</a>
+                </>)}
               </div>
               <div className="card">
                 <p className="en">Video course <span className="soon-tag">Coming soon</span></p>
@@ -111,12 +141,18 @@ export default function Home() {
             <p className="label" style={{ justifyContent: "center" }}><b>08</b> Price</p>
             <div className="card" style={{ padding: "44px 26px" }}>
               <p className="en">Monthly membership</p>
+              {campaign ? (<>
+                <p className="price"><s style={{ fontSize: 20, color: "var(--sub)", marginRight: 10 }}>{yen(SITE.monthly)}／月</s>0円</p>
+                <p style={{ margin: "4px 0 10px" }}><span className="tag gold" style={{ fontSize: 13, padding: "4px 14px" }}>12/31まで ぜんぶ無料</span></p>
+                <p className="muted">名前とメールの登録だけで、会員の機能がすべて使えます。1/1からは月額{yen(SITE.monthly)}（税込）。続けるかどうかは、そのとき決めればOKです。</p>
+              </>) : (<>
               <p className="price"><span className="tag gold" style={{ fontSize: 12, verticalAlign: "middle", marginRight: 8 }}>期間限定</span>{yen(SITE.monthly)}<small>／月（税込）</small></p>
               <p style={{ margin: "4px 0 10px" }}><span className="tag gold" style={{ fontSize: 13, padding: "4px 14px" }}>最初の1ヶ月は無料</span></p>
               <p className="muted">2ヶ月目から月額{yen(SITE.monthly)}（税込）。無料の間に退会すれば、お金は一切かかりません。</p>
+              </>)}
               <p className="muted">毎日の瞑想・一緒に瞑想・メディア・音声・月1思想講座・つっちーAI質問・LINE連動<br />すべて込み</p>
               <div className="spacer" />
-              <a href={joinHref()} className="btn gold">初月無料ではじめる</a>
+              <a href={campaign ? "/join-free" : joinHref()} className="btn gold">{campaign ? "無料ではじめる" : "初月無料ではじめる"}</a>
               <div style={{ marginTop: 22, padding: "16px 18px", borderRadius: 14, background: "rgba(255,255,255,.55)", border: "1px solid var(--line)", textAlign: "left" }}>
                 <p className="label" style={{ marginBottom: 4 }}>Give</p>
                 <p style={{ margin: 0, fontSize: 14 }}>会費の一部は、寄付にあてています。<br /><span className="muted">あなたが静けさにもどる時間が、だれかの支えにもつながります。</span></p>
