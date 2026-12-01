@@ -46,7 +46,7 @@ export default function Home() {
             <p className="muted" style={{ fontSize: 15 }}>瞑想×思想の、会員制コミュニティ。</p>
             <div className="spacer" />
             <div className="row" style={{ justifyContent: "center", gap: 14 }}>
-              <a href={joinHref()} className="btn">初月無料ではじめる</a>
+              <a href={campaign ? "/join-free" : joinHref()} className="btn">{campaign ? "無料ではじめる" : "初月無料ではじめる"}</a>
               <Link href="/login" className="btn ghost noarrow">ログイン</Link>
             </div>
           </div>
