@@ -1,11 +1,13 @@
 import { q } from "@/lib/db";
 import { push, pushToMembers, lineReady } from "@/lib/line";
+import { myStats } from "@/lib/stats";
+import { dragonOf } from "@/lib/dragon";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-/** 毎晩21時（日本時間）に Vercel Cron から呼ばれる */
+/** 毎朝7時（日本時間）に Vercel Cron から呼ばれる */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   const auth = req.headers.get("authorization");
@@ -13,12 +15,31 @@ export async function GET(req: Request) {
   if (secret ? auth !== `Bearer ${secret}` : !ua.includes("vercel-cron")) return new Response("forbidden", { status: 403 });
   if (!lineReady()) return Response.json({ skipped: "LINE not configured" });
 
-  // 1) 今日まだ瞑想していない人へリマインド（有料会員・無料登録の両方）
-  const rows = await q<{ line_user_id: string; name: string }>(
-    `select line_user_id, name from meisou.members m
-     where line_user_id is not null and line_remind and status in ('active','free')
-       and not exists (select 1 from meisou.meditation_logs l where l.member_id=m.id and l.day=(now() at time zone 'Asia/Tokyo')::date)`);
-  for (const r of rows) await push(r.line_user_id, `${r.name}さん、今日の瞑想はまだです。\n3分だけでも、静けさにもどりましょう。\n\n${SITE.url}/app/meditate\n（終わったら「瞑想した」と送るだけで記録できます）`);
+  // 1) 朝のあいさつ：「今日の瞑想はしましたか？」（有料会員・無料登録の両方）
+  const rows = await q<{ id: string; line_user_id: string; name: string; dragon_name: string | null }>(
+    `select id, line_user_id, name, dragon_name from meisou.members
+     where line_user_id is not null and line_remind and status in ('active','free')`);
+  let sent = 0;
+  for (const r of rows) {
+    try {
+      const s = await myStats(r.id);
+      const d = dragonOf(s.totalMin);
+      const who = r.dragon_name ? `「${r.dragon_name}」` : "竜";
+      const streakLine = s.doneToday
+        ? `今日の瞑想、もうできていますね。いま${s.streak}日連続です。`
+        : s.streak > 0
+          ? `いま${s.streak}日連続。今日もつなげましょう。`
+          : s.totalDays > 0 ? "昨日はお休みでした。今日からまた、はじめましょう。" : "今日が、はじめの1日です。";
+      const dragonLine = d.next
+        ? `${who}（いまの姿：${d.cur.name}）は、あと${d.toNext}分で「${d.next.name}」に育ちます。`
+        : `${who}は「${d.cur.name}」。いちばん大きな姿です。`;
+      const msg = s.doneToday
+        ? `おはようございます、${r.name}さん🌅\n\n${streakLine}\n${dragonLine}\n\nすてきな一日を。`
+        : `おはようございます、${r.name}さん🌅\n今日の瞑想は、もうしましたか？\n\n${streakLine}\n${dragonLine}\n\n3分だけでも、静けさにもどりましょう。\n▶ タイマー：${SITE.url}/app/meditate\n\n終わったら「瞑想した」と送るだけで記録できます。`;
+      await push(r.line_user_id, msg);
+      sent++;
+    } catch (e: any) { console.error("morning", e?.message); }
+  }
 
   // 2) 明日の思想講座をお知らせ（有料会員だけ）
   const lives = await q<{ id: string; title: string; t: string }>(
@@ -28,5 +49,5 @@ export async function GET(req: Request) {
     await pushToMembers(`【明日】月1回 思想講座\n「${l.title}」\n${l.t}〜 オンライン\n\n参加URLはこちら\n${SITE.url}/app/live`, undefined, true);
     await q("update meisou.live_sessions set notified_at=now() where id=$1", [l.id]);
   }
-  return Response.json({ reminded: rows.length, lives: lives.length });
+  return Response.json({ sent, lives: lives.length });
 }
