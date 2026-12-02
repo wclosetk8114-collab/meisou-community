@@ -7,7 +7,7 @@ import { readLinkToken } from "@/lib/linelink";
 import { push } from "@/lib/line";
 import { SITE } from "@/lib/site";
 
-const DONE_MSG = (name: string) => `${name}さん、会員サイトとつながりました。\n\n・「瞑想した」と送る → 今日の瞑想を記録（竜も育ちます）\n・「記録」と送る → 続いた日数を確認\n・「質問 〜」と送る → つっちーAIが答えます\n・毎晩21時、まだの日だけお知らせが届きます\n\n下のメニューからも使えます。\n${SITE.url}/app/meditate`;
+const DONE_MSG = (name: string) => `${name}さん、会員サイトとつながりました。\n\n・「瞑想した」と送る → 今日の瞑想を記録（竜も育ちます）\n・「竜」と送る → 竜のようすを見る\n・「記録」と送る → 続いた日数を確認\n・「質問 〜」と送る → つっちーAIが答えます\n・毎朝7時、瞑想のお知らせと竜のようすが届きます\n\n下のメニューからも使えます。\n${SITE.url}/app/meditate`;
 
 async function attach(uid: string, memberId: string, name: string) {
   await q("update meisou.members set line_user_id=null where line_user_id=$1 and id<>$2", [uid, memberId]);
