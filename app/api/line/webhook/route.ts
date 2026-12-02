@@ -18,7 +18,7 @@ const HELP = `くう公式LINEでできること
 ・「竜」と送る → いまの竜のようすを見る
 ・「記録」と送る → 続いた日数を確認
 ・「質問 〜」と送る → つっちーAIが答えます
-・毎晩21時、まだの日だけお知らせが届きます
+・毎朝7時、瞑想のお知らせと竜のようすが届きます
 
 会員サイト：${SITE.url}/app/meditate`;
 
@@ -49,7 +49,8 @@ async function dragonMsg(memberId: string, totalMin: number, beforeMin?: number)
   const grew = beforeMin !== undefined && dragonOf(beforeMin).index < d.index;
   const head = grew ? `🎉 ${who}が「${d.cur.name}」に育ちました！` : `🐉 ${who}のようす`;
   const next = d.next ? `\n\nつぎの「${d.next.name}」まで あと${d.toNext}分\n${bar}` : "\n\nいちばん大きな姿まで育ちました。";
-  return `${head}\n\nいまの姿：${d.cur.name}\n${d.cur.text}${next}\n\n竜の姿を見る：${SITE.url}/app/meditate`;
+  const share = grew ? `\n\n育ったことをSNSでシェアする：\n${SITE.url}/app/meditate#share` : "";
+  return `${head}\n\nいまの姿：${d.cur.name}\n${d.cur.text}${next}\n\n竜の姿を見る：${SITE.url}/app/meditate${share}`;
 }
 
 const z2h = (s: string) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
