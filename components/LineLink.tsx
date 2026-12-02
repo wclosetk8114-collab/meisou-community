@@ -14,12 +14,12 @@ export default async function LineLink({ memberId, back = "/app/account" }: { me
       {linked ? (
         <>
           <p className="ok" style={{ margin: "8px 0" }}>つながっています</p>
-          <p className="muted">LINEで「瞑想した」と送ると記録、「記録」で続いた日数、「質問 〜」でつっちーAIが答えます。お知らせもLINEに届きます。</p>
+          <p className="muted">LINEで「瞑想した」と送ると記録、「記録」で続いた日数、「竜」で竜のようす、「質問 〜」でつっちーAIが答えます。</p>
           <div className="row">
-            <form action={toggleRemind}><Back /><button className="btn small ghost">{r?.line_remind ? "毎晩のお知らせを止める" : "毎晩のお知らせを受け取る"}</button></form>
+            <form action={toggleRemind}><Back /><button className="btn small ghost">{r?.line_remind ? "毎朝のお知らせを止める" : "毎朝のお知らせを受け取る"}</button></form>
             <form action={unlinkLine}><Back /><button className="btn small ghost">つながりを解除</button></form>
           </div>
-          <p className="muted" style={{ marginTop: 8 }}>毎晩のお知らせ：{r?.line_remind ? "受け取る（21時・まだの日だけ）" : "止めている"}</p>
+          <p className="muted" style={{ marginTop: 8 }}>毎朝のお知らせ：{r?.line_remind ? "受け取る（7時）" : "止めている"}</p>
         </>
       ) : r?.line_link_code && r.valid ? (
         <>
@@ -30,7 +30,7 @@ export default async function LineLink({ memberId, back = "/app/account" }: { me
         </>
       ) : (
         <>
-          <p className="muted">つなぐと、毎日の瞑想のお知らせ・記録・質問・新しい記事のお届けがLINEでできるようになります。</p>
+          <p className="muted">つなぐと、毎朝の瞑想のお知らせ・記録・竜のようす・質問がLINEでできるようになります。</p>
           <form action={createLineCode}><Back /><button className="btn small">つなぐためのコードを出す</button></form>
         </>
       )}
