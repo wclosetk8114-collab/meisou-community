@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瞑想タイプ診断｜くう（KUU）</title>
+<meta name="description" content="4つの質問で、あなたに合う瞑想のやり方がわかります。くう（KUU）公式LINE特典。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14203a;--ink2:#34446a;--sub:#7186a6;--line:rgba(60,100,160,.15);--lav:#7fb0e6;--lav-d:#2f5a94;--plum:#0f1c3a;--gold:#4f86c9;--gold-l:#b7d2f0;--glass:rgba(255,255,255,.62)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.9;min-height:100vh;
+ background:radial-gradient(ellipse at 70% 0%,#cfe4fb 0%,transparent 55%),linear-gradient(180deg,#0f1c3a 0%,#2c5a96 32%,#9cc6ee 62%,#eef5fc 100%);background-color:#eef5fc}
+.wrap{max-width:560px;margin:0 auto;padding:40px 16px 60px}
+.head{text-align:center;color:#fff;margin-bottom:26px}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.2em;font-size:14px;color:#cfe3fa;margin:0}
+.moon{width:74px;height:74px;border-radius:50%;margin:14px auto 10px;background:radial-gradient(circle at 40% 38%,#fff 0%,#dbeeff 35%,#8fbff0 75%,#5d93d6 100%);box-shadow:0 0 40px rgba(190,225,255,.75),0 0 0 10px rgba(255,255,255,.06),0 0 0 22px rgba(255,255,255,.04)}
+h1,h2,h3{font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:500;letter-spacing:.08em;line-height:1.55;margin:0}
+h1{font-size:28px;color:#fff}
+.lead{color:#e4f0fc;font-size:14.5px;margin:8px 0 0}
+.card{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:28px 22px;box-shadow:0 18px 50px rgba(15,28,58,.18)}
+.step{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.2em;font-size:14px}
+.bar{height:4px;background:rgba(79,134,201,.15);border-radius:4px;margin:8px 0 20px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#6fb0ee,#3b6db5);transition:width .35s}
+.q{font-size:19px;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:14px;padding:14px 16px;margin:0 0 10px;font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--lav);background:#fff;transform:translateY(-1px)}
+.back{background:none;border:0;color:var(--sub);font:inherit;font-size:13px;cursor:pointer;margin-top:6px;padding:4px 0}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 20px;font-size:15px;letter-spacing:.1em;text-decoration:none;color:#fff;background:var(--plum);margin-top:12px;font-weight:500;border:0;cursor:pointer;font-family:inherit;width:100%}
+.btn.sky{background:linear-gradient(120deg,#6fb0ee,#3b6db5)}
+.btn.ghost{background:rgba(255,255,255,.6);color:var(--ink);border:1px solid rgba(15,28,58,.2)}
+.tlabel{font-size:13px;color:var(--sub);letter-spacing:.1em}
+.tname{font-size:30px;margin:4px 0 2px}
+.tsub{color:var(--lav-d);font-size:14px;margin:0 0 14px}
+.tdesc{font-size:15.5px;margin:0 0 18px}
+.box{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.box b{display:block;font-size:13px;color:var(--gold);letter-spacing:.1em;margin-bottom:4px}
+.box p{margin:0;font-size:15px}
+.note{font-size:14.5px;margin:20px 0 4px}
+.hair{height:1px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent);margin:22px 0;border:0}
+.foot{text-align:center;font-size:12px;color:var(--sub);margin-top:22px}
+[hidden]{display:none!important}
+.fade{animation:fd .4s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="head">
+  <p class="en">KUU MEDITATION TYPE</p>
+  <div class="moon"></div>
+  <h1>瞑想タイプ診断</h1>
+  <p class="lead">4つの質問で、あなたに合う瞑想のやり方がわかります。</p>
+ </div>
+
+ <div class="card fade" id="start">
+  <p style="margin:0 0 6px;font-size:15.5px">直感で、いちばん近いものを選んでください。<br>1分ほどで終わります。</p>
+  <button class="btn sky" id="go">診断をはじめる</button>
+ </div>
+
+ <div class="card" id="quiz" hidden>
+  <div class="step" id="step"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <h2 class="q" id="qtext"></h2>
+  <div id="opts"></div>
+  <button class="back" id="back" hidden>← ひとつ前にもどる</button>
+ </div>
+
+ <div class="card" id="result" hidden>
+  <div class="tlabel">あなたは</div>
+  <h2 class="tname" id="rname"></h2>
+  <p class="tsub" id="rsub"></p>
+  <p class="tdesc" id="rdesc"></p>
+  <div class="box"><b>合うやり方</b><p id="rway"></p></div>
+  <div class="box"><b>今日の1分</b><p id="rone"></p></div>
+  <hr class="hair">
+  <p class="note">どのタイプの人も、いちばん大事なのは「毎日ちょっとだけ続けること」です。<br>くう（KUU）では、毎日の瞑想タイマーと記録、仲間との瞑想で、続けるのを応援しています。</p>
+  <a class="btn sky" href="https://meisou-community.vercel.app/">くう（KUU）をのぞいてみる</a>
+  <a class="btn" href="https://murasu-dampatsu-lp.vercel.app/#apply">12/20（日）21:30〜 オンライン対談「瞑想」に申し込む</a>
+  <button class="btn ghost" id="again">もう一度診断する</button>
+ </div>
+
+ <p class="foot">くう（KUU）｜瞑想 × 思想の、会員制コミュニティ</p>
+</div>
+<script>
+(function(){
+var Q=[
+ {q:"頭がいっぱいになったとき、どうしたくなる？",o:["深呼吸して落ち着きたい","お風呂やストレッチで体をゆるめたい","好きな音楽を聴きたい","散歩に出たい"]},
+ {q:"落ち着ける場所はどこ？",o:["静かな部屋","ふかふかのベッドやソファ","雨音や波の音が聞こえる場所","自然の中や、風が通る外"]},
+ {q:"瞑想と聞いて、正直どう思う？",o:["じっと座るのはできそう","座るより、横になってならできそう","無音だと逆に落ち着かないかも","じっとしているのが苦手"]},
+ {q:"1日の中で、ほっとする瞬間は？",o:["朝、窓を開けて空気を吸ったとき","夜、布団に入って力が抜けたとき","好きな人の声や音を聞いているとき","体を動かして汗をかいたあと"]}
+];
+var R=[
+ {n:"風タイプ",s:"呼吸の瞑想",d:"あなたは、息を整えるだけでスッと静けさにもどれる人です。",w:"呼吸を数える瞑想",one:"目を閉じて、吸って「1」、吐いて「2」と10まで数えます。数がわからなくなったら、また1から始めればOKです。"},
+ {n:"大地タイプ",s:"体の感覚の瞑想",d:"あなたは、頭より先に体がゆるむと、心も静かになる人です。",w:"体を感じる瞑想（ボディスキャン）",one:"横になって、足の先から頭のてっぺんまで、順番に「ここにある」と感じていきます。力が抜けたところを感じられたら十分です。"},
+ {n:"響きタイプ",s:"音の瞑想",d:"あなたは、音や声に意識を向けると、自然と「いま」にもどれる人です。",w:"音を聴く瞑想",one:"目を閉じて、聞こえる音を3つ探します。近い音、遠い音、いちばん小さな音。音を探しているあいだ、考えごとは少しお休みです。"},
+ {n:"流れタイプ",s:"動く瞑想",d:"あなたは、じっとするより、動きながらのほうが頭が静かになる人です。",w:"歩く瞑想",one:"ゆっくり歩きながら、足の裏が地面にふれる感覚だけを感じます。「右、左」と心の中でつぶやくのもおすすめです。"}
+];
+var ans=[],i=0,$=function(id){return document.getElementById(id)};
+function show(el){["start","quiz","result"].forEach(function(k){$(k).hidden=k!==el});$(el).classList.remove("fade");void $(el).offsetWidth;$(el).classList.add("fade");window.scrollTo({top:0,behavior:"smooth"})}
+function render(){
+ var x=Q[i];$("step").textContent="QUESTION "+(i+1)+" / "+Q.length;$("bar").style.width=((i)/Q.length*100)+"%";
+ $("qtext").textContent=x.q;var h="";x.o.forEach(function(t,k){h+='<button class="opt" data-k="'+k+'">'+"ABCD"[k]+".　"+t+"</button>"});$("opts").innerHTML=h;
+ $("back").hidden=i===0;show("quiz");
+}
+function finish(){
+ var c=[0,0,0,0];ans.forEach(function(a){c[a]++});var m=Math.max.apply(null,c),top=[];c.forEach(function(v,k){if(v===m)top.push(k)});
+ var t=top.length===1?top[0]:(top.indexOf(ans[2])>-1?ans[2]:top[0]);
+ var r=R[t];$("rname").textContent=r.n;$("rsub").textContent="（"+r.s+"）";$("rdesc").textContent=r.d;$("rway").textContent=r.w;$("rone").textContent=r.one;
+ $("bar").style.width="100%";show("result");
+}
+$("opts").addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;ans[i]=+b.dataset.k;i++;if(i<Q.length)render();else finish()});
+$("back").addEventListener("click",function(){if(i>0){i--;render()}});
+$("go").addEventListener("click",function(){ans=[];i=0;render()});
+$("again").addEventListener("click",function(){ans=[];i=0;render()});
+})();
+</script>
+</body>
+</html>
