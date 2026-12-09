@@ -2,7 +2,7 @@ import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import Banner from "@/components/Banner";
 import { q } from "@/lib/db";
-import { SITE } from "@/lib/site";
+import { SITE, freeCampaign } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: `メディア｜${SITE.name}`, description: "瞑想と思想の記事、つっちーのラジオのまとめ。無料登録で全部読めます。" };
@@ -15,7 +15,7 @@ export default async function PublicMedia() {
       <main className="wrap" style={{ paddingTop: 36, paddingBottom: 60 }}>
         <p className="en">MEDIA</p>
         <h1 style={{ fontSize: 30 }}>メディア</h1>
-        <p className="muted">瞑想と思想の記事、つっちーのラジオのまとめ。登録なしでも途中まで、<Link href="/join-free">無料登録</Link>で全部読めます。</p>
+        <p className="muted">瞑想と思想の記事、つっちーのラジオのまとめ。{freeCampaign() ? "12/31までは、登録なしで全部読めます。" : <>登録なしでも途中まで、<Link href="/join-free">無料登録</Link>で全部読めます。</>}</p>
         <div className="grid" style={{ marginTop: 18 }}>
           {posts.map((p: any) => (
             <Link key={p.id} href={`/media/${p.id}`} className="card" style={{ textDecoration: "none", color: "inherit" }}>

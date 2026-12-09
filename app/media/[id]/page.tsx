@@ -5,6 +5,7 @@ import Banner from "@/components/Banner";
 import { one } from "@/lib/db";
 import { currentMember } from "@/lib/auth";
 import { audioEmbed } from "@/lib/embed";
+import { freeCampaign } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 const PREVIEW = 400; // 登録なしで読める文字数
@@ -15,7 +16,7 @@ export default async function PublicArticle({ params }: { params: Promise<{ id: 
   const p = await one<any>("select *, to_char(created_at at time zone 'Asia/Tokyo','YYYY.MM.DD') d from meisou.posts where id=$1 and published and kind in ('article','radio')", [id]);
   if (!p) notFound();
   const m = await currentMember();
-  const full = !!m && (m.status === "active" || m.status === "free" || m.is_admin);
+  const full = freeCampaign() || (!!m && (m.status === "active" || m.status === "free" || m.is_admin));
   const body = String(p.body || "");
   const cut = !full && body.length > PREVIEW;
   const a = audioEmbed(p.media_url);

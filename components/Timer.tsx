@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { logMeditation } from "@/app/actions/member";
+import { logMeditation, addChangeNote } from "@/app/actions/member";
+import { useRouter } from "next/navigation";
 import { MOODS } from "@/lib/moods";
 
 function bell(ctx: AudioContext) {
@@ -181,12 +182,19 @@ export default function Timer({ guest = false }: { guest?: boolean }) {
     setState("run");
   };
   const pick = (n: number) => { fadeOut(); setLen(n); setLeft(n * 60); setState("idle"); setSaved(false); };
+  const router = useRouter();
+  const [savedMin, setSavedMin] = useState(0);
+  const [memoDone, setMemoDone] = useState(false);
+  const saving = useRef(false);
   const save = async (minutes: number) => {
-    if (guest) addGuestLog(minutes); else await logMeditation(minutes, note, change, mood);
-    setSaved(true); setNote(""); setChange(""); setMood("");
+    if (saving.current) return; saving.current = true;
+    if (guest) addGuestLog(minutes); else { await logMeditation(minutes, "", "", ""); router.refresh(); }
+    setSavedMin(minutes); setSaved(true); saving.current = false;
   };
   const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
   const doneMin = Math.max(1, Math.round((len * 60 - left) / 60));
+  // 終わったら自動で記録する（ボタンを押さなくていい）
+  useEffect(() => { if (state === "done" && !saved) save(doneMin); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [state]);
 
   return (
     <div className="card timer">
@@ -196,6 +204,7 @@ export default function Timer({ guest = false }: { guest?: boolean }) {
       <div className="big">{mm}:{ss}</div>
       {state === "idle" && (
         <>
+          <p className="tm-how">① 時間をえらぶ　② 「はじめる」を押す　③ 終わったら自動で記録</p>
           <div className="chips">
             {[3, 5, 10, 15, 20, 30, 45, 60, 90].map((n) => (
               <button key={n} className={`chip ${len === n ? "on" : ""}`} onClick={() => pick(n)}>{n}分</button>
@@ -220,7 +229,7 @@ export default function Timer({ guest = false }: { guest?: boolean }) {
           </div>
           <div className="spacer" />
           <button className="btn" onClick={start}>はじめる</button>
-          <p className="muted">吸って、吐いて。浮かんだことは、そのまま流します。</p>
+          <p className="muted" style={{ fontSize: 13 }}>終わると<b>自動で記録</b>されて、竜が育ちます。</p>
         </>
       )}
       {state === "run" && (
@@ -240,31 +249,29 @@ export default function Timer({ guest = false }: { guest?: boolean }) {
           <button className="btn ghost" onClick={() => { ctx.current?.resume(); fadeOut(); setState("done"); }}>ここで終える</button>
         </div>
       )}
-      {state === "done" && !saved && (
-        <div style={{ textAlign: "left" }}>
-          <p className="mincho" style={{ textAlign: "center", fontSize: 20 }}>おつかれさまでした</p>
-          {!guest && <>
-          <label>いまの感じ（自分だけに見えます）</label>
-          <div className="chips" style={{ justifyContent: "flex-start" }}>
-            {MOODS.map((x) => (
-              <button key={x} type="button" className={`chip ${mood === x ? "on" : ""}`} onClick={() => setMood(mood === x ? "" : x)}>{x}</button>
-            ))}
-          </div>
-          <label>気づいた変化・感じたこと（自分だけに見えます）</label>
-          <textarea value={change} onChange={(e) => setChange(e.target.value)} maxLength={2000} style={{ minHeight: 90 }} placeholder="例：始める前はイライラしていたけど、終わったら少し落ち着いた" />
-          <label>ひとこと（みんなに表示されます・なくてもOK）</label>
-          <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="例：今日は呼吸がゆっくりになった" />
-          </>}
-          <div className="spacer" />
-          <button className="btn gold" style={{ width: "100%" }} onClick={() => save(doneMin)}>記録する（{doneMin}分）</button>
-        </div>
-      )}
+      {state === "done" && !saved && <p className="muted">記録しています…</p>}
       {saved && (
-        <>
-          <p className="ok">{guest ? "この端末に記録しました。今日もできましたね。" : "記録しました。今日もできましたね。"}</p>
-          {guest && <p className="muted" style={{ fontSize: 13 }}>記録をずっと残して、竜を育てるなら <a href="/join-free">無料登録（名前とメールだけ）</a></p>}
-          <button className="btn ghost small" onClick={() => pick(len)}>もう一度</button>
-        </>
+        <div>
+          <p className="mincho" style={{ fontSize: 20, margin: "4px 0" }}>おつかれさまでした</p>
+          <p className="ok">{savedMin}分、記録しました。竜がすこし育ちました。</p>
+          {guest && <p className="muted" style={{ fontSize: 13 }}>この端末に記録しています。<a href="/join-free">無料登録</a>すると、どの端末でもずっと残ります。</p>}
+          {!guest && !memoDone && (
+            <form action={async (fd) => { await addChangeNote(fd); setMemoDone(true); router.refresh(); }} style={{ textAlign: "left", marginTop: 10 }}>
+              <label>気づいたことをメモ（なくてもOK・自分だけに見えます）</label>
+              <div className="chips" style={{ justifyContent: "flex-start" }}>
+                {MOODS.map((x) => (
+                  <button key={x} type="button" className={`chip ${mood === x ? "on" : ""}`} onClick={() => setMood(mood === x ? "" : x)}>{x}</button>
+                ))}
+              </div>
+              <input type="hidden" name="mood" value={mood} />
+              <textarea name="body" value={change} onChange={(e) => setChange(e.target.value)} maxLength={2000} style={{ minHeight: 70 }} placeholder="例：はじめはイライラしていたけど、少し落ち着いた" />
+              <button className="btn small" style={{ marginTop: 8 }}>メモを残す</button>
+            </form>
+          )}
+          {memoDone && <p className="ok" style={{ fontSize: 13 }}>メモしました。</p>}
+          <div className="spacer" />
+          <button className="btn ghost small" onClick={() => { setMemoDone(false); setMood(""); setChange(""); pick(len); }}>もう一度</button>
+        </div>
       )}
     </div>
   );

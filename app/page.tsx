@@ -4,6 +4,7 @@ import Intro from "@/components/Intro";
 import Dragon from "@/components/Dragon";
 import { DRAGON_STAGES, EGGS } from "@/lib/dragon";
 import { SITE, yen, joinHref, freeCampaign } from "@/lib/site";
+import { q } from "@/lib/db";
 
 
 
@@ -27,7 +28,9 @@ const compare: [string, boolean, boolean, boolean, boolean][] = [
 
 
 
-export default function Home() {
+export default async function Home() {
+  const latest = await q<{ id: string; kind: string; title: string; ex: string; d: string }>(
+    "select id, kind, title, left(body, 70) ex, to_char(created_at at time zone 'Asia/Tokyo','YYYY.MM.DD') d from meisou.posts where kind in ('article','radio') and published order by created_at desc limit 3").catch(() => []);
   const campaign = freeCampaign();
   return (
     <>
@@ -97,6 +100,24 @@ export default function Home() {
             </div>
             <p style={{ marginTop: 18 }}><a href="/try" className="btn">登録なしで、卵を育てはじめる</a></p>
             <p className="muted" style={{ fontSize: 12.5 }}>無料登録すると、記録と竜がどの端末でも残ります。</p>
+          </div>
+        </section>
+
+        <section className="section" style={{ paddingTop: 20 }}>
+          <div className="wrap">
+            <p className="label" style={{ justifyContent: "center" }}>Media</p>
+            <h2 style={{ fontSize: 26, textAlign: "center" }}>メディア・ラジオのまとめ</h2>
+            <p className="muted" style={{ textAlign: "center" }}>瞑想のこと、感情の捉え方や手放し方。{campaign ? "12/31までは、登録なしで全部読めます。" : "登録なしでも途中まで、無料登録で全部読めます。"}</p>
+            <div className="grid" style={{ marginTop: 16 }}>
+              {latest.map((p) => (
+                <Link key={p.id} href={`/media/${p.id}`} className="card" style={{ textDecoration: "none", color: "inherit" }}>
+                  <span className="muted" style={{ fontSize: 12.5 }}>{p.kind === "radio" && <span className="tag gold" style={{ fontSize: 11, marginRight: 8 }}>ラジオ</span>}{p.d}</span>
+                  <h3 style={{ margin: "6px 0" }}>{p.title}</h3>
+                  <p className="muted" style={{ margin: 0, fontSize: 13.5 }}>{p.ex}…</p>
+                </Link>
+              ))}
+            </div>
+            <p style={{ textAlign: "center", marginTop: 18 }}><Link href="/media" className="btn">メディアを見る</Link></p>
           </div>
         </section>
 
