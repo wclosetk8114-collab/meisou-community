@@ -59,6 +59,7 @@ export default async function Home() {
         <section className="section" style={{ paddingTop: 28, paddingBottom: 8 }}>
           <div className="narrow">
             <div className="card" style={{ textAlign: "center", border: "1px solid #b8963e" }}>
+              <a href={SITE.line} target="_blank" rel="noreferrer"><img src="/archive1220.jpg" alt="村主悠真 × つっちー 無料オンライン対談「なぜあの人は、迷わず願いを叶えていくのか。」" style={{ width: "100%", height: "auto", display: "block", borderRadius: 6, marginBottom: 14 }} /></a>
               <p className="label" style={{ justifyContent: "center" }}>公式LINE 登録プレゼント</p>
               <h2 style={{ fontSize: 21, margin: "6px 0 4px" }}>なぜあの人は、迷わず願いを叶えていくのか。</h2>
               <p className="muted" style={{ marginTop: 0 }}>─ 村主悠真さんに聞く、約40年の瞑想と「虚次元」</p>
