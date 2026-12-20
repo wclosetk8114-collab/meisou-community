@@ -56,6 +56,19 @@ export default async function Home() {
           <span className="scroll">SCROLL</span>
         </section>
 
+        <section className="section" style={{ paddingTop: 28, paddingBottom: 8 }}>
+          <div className="narrow">
+            <div className="card" style={{ textAlign: "center", border: "1px solid #b8963e" }}>
+              <p className="label" style={{ justifyContent: "center" }}>公式LINE 登録プレゼント</p>
+              <h2 style={{ fontSize: 21, margin: "6px 0 4px" }}>なぜあの人は、迷わず願いを叶えていくのか。</h2>
+              <p className="muted" style={{ marginTop: 0 }}>─ 村主悠真さんに聞く、約40年の瞑想と「虚次元」</p>
+              <p style={{ fontSize: 14.5 }}>12/20に開催した、村主悠真さん × つっちーの無料オンライン対談。<br />そのアーカイブ（約1時間25分）を、くう公式LINEに登録した方にプレゼントしています。</p>
+              <a href={SITE.line} target="_blank" rel="noreferrer" className="btn noarrow" style={{ background: "#06c755", borderColor: "#06c755" }}>公式LINEに登録してアーカイブを受け取る</a>
+              <p className="muted" style={{ fontSize: 12.5, marginTop: 10 }}>すでに友だちの方は、LINEで「アーカイブ」と送ってください。</p>
+            </div>
+          </div>
+        </section>
+
         <section className="section steps-band" style={{ paddingTop: 20 }}>
           <div className="narrow" style={{ textAlign: "center" }}>
             {campaign && <p className="preopen" style={{ marginBottom: 18 }}>オープン記念：12/31まで、会員の機能（通常{yen(SITE.monthly)}／月）がぜんぶ無料</p>}
@@ -65,7 +78,7 @@ export default async function Home() {
               <a href={SITE.line} target="_blank" rel="noreferrer" className="card" style={{ textDecoration: "none", color: "inherit" }}>
                 <p className="label" style={{ justifyContent: "center" }}><b>1</b> 公式LINE</p>
                 <h3 style={{ margin: "4px 0 6px" }}>くう公式LINEを友だち追加</h3>
-                <p className="muted" style={{ fontSize: 13 }}>毎晩の瞑想リマインド・新しい記事・講座のお知らせ</p>
+                <p className="muted" style={{ fontSize: 13 }}>村主悠真さん対談アーカイブのプレゼント・毎晩の瞑想リマインド・講座のお知らせ</p>
                 <span className="btn small noarrow" style={{ background: "#06c755", borderColor: "#06c755" }}>友だち追加する</span>
               </a>
               <a href={SITE.freeOpenchat} target="_blank" rel="noreferrer" className="card" style={{ textDecoration: "none", color: "inherit" }}>

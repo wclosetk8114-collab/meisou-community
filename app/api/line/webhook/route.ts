@@ -22,6 +22,15 @@ const HELP = `くう公式LINEでできること
 
 会員サイト：${SITE.url}/app/meditate`;
 
+/** 公式LINE特典：12/20 対談アーカイブ（友だち追加・「アーカイブ」と送ったときに届く） */
+const ARCHIVE_1220 = `▼ 公式LINE特典「村主悠真さん 対談アーカイブ」
+なぜあの人は、迷わず願いを叶えていくのか。
+─ 村主悠真さんに聞く、約40年の瞑想と「虚次元」
+
+アーカイブはこちら（約1時間25分）
+https://us06web.zoom.us/rec/share/yYnyIFm4W0MGofwClip8Pybl7YFfv3v92ueOwukO_8sjDJ6tx-OT1MVk7LM3_pEb.e-XTTkpP6Fjggkoe
+パスコード：#d9%cAy=`;
+
 /** 友だち追加したときのあいさつ */
 const WELCOME = `くう公式LINEへようこそ。
 
@@ -35,11 +44,7 @@ const WELCOME = `くう公式LINEへようこそ。
 4つの質問で、あなたに合う瞑想のやり方がわかります。
 ${SITE.url}/shindan.html
 
-▼ 12/20（日）21:30〜 無料オンライン対談
-「なぜあの人は、迷わず願いを叶えていくのか。」
-村主悠真さんに聞く、約40年の瞑想と「虚次元」
-お申し込みはこちら
-https://murasu-dampatsu-lp.vercel.app/#apply
+${ARCHIVE_1220}
 
 ▼ くう（KUU）について
 ${SITE.url}`;
@@ -97,6 +102,11 @@ async function handle(ev: any) {
     await q("update meisou.members set line_user_id=null where line_user_id=$1", [uid]);
     await q("update meisou.members set line_user_id=$1, line_link_code=null, line_code_expires=null where id=$2", [uid, m.id]);
     return reply(rt, `${m.name}さん、会員サイトとつながりました。\n\n` + HELP);
+  }
+
+  // 特典：12/20 対談アーカイブ（会員サイトとつながっていなくても受け取れる）
+  if (/(アーカイブ|あーかいぶ|対談|特典|12\/20|1220)/.test(t)) {
+    return reply(rt, "ご登録ありがとうございます。公式LINE特典のアーカイブをお送りします。\n\n" + ARCHIVE_1220);
   }
 
   const m = await one<{ id: string; name: string; status: string; is_admin: boolean }>(
