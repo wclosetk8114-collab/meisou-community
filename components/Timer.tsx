@@ -113,6 +113,17 @@ function addGuestLog(min: number) {
   } catch {}
 }
 
+// 無音の音声をループ再生して、スマホ（特にiPhone＋イヤホン）で音が途中で止まらないようにする
+function silentWavUrl() {
+  const rate = 8000, n = rate; // 1秒の無音
+  const buf = new ArrayBuffer(44 + n * 2); const v = new DataView(buf);
+  const w = (o: number, t: string) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+
 export default function Timer({ guest = false }: { guest?: boolean }) {
   const [len, setLen] = useState(10);
   const [left, setLeft] = useState(10 * 60);
@@ -131,6 +142,28 @@ export default function Timer({ guest = false }: { guest?: boolean }) {
   const startAt = useRef(0);
   const master = useRef<GainNode | null>(null);
   const stopMusic = useRef<null | (() => void)>(null);
+  const keep = useRef<HTMLAudioElement | null>(null);
+  const wake = useRef<any>(null);
+  const running = useRef(false);
+  const lockScreen = async () => { try { if (!wake.current && (navigator as any).wakeLock) wake.current = await (navigator as any).wakeLock.request("screen"); wake.current?.addEventListener?.("release", () => { wake.current = null; }); } catch {} };
+  const unlockScreen = () => { try { wake.current?.release?.(); } catch {} wake.current = null; };
+  const wakeAudio = () => {
+    const c = ctx.current;
+    if (running.current && c && c.state !== "running") c.resume().catch(() => {});
+    if (running.current && keep.current && keep.current.paused) keep.current.play().catch(() => {});
+  };
+  useEffect(() => {
+    running.current = state === "run";
+    if (state === "run") lockScreen(); else { unlockScreen(); if (keep.current) keep.current.pause(); }
+  }, [state]);
+  useEffect(() => {
+    const onVis = () => { if (document.visibilityState === "visible") { wakeAudio(); if (running.current) lockScreen(); } };
+    document.addEventListener("visibilitychange", onVis);
+    // イヤホンのつけ外しなどで音の出力先が変わったときも、もう一度鳴らす
+    const md: any = (navigator as any).mediaDevices;
+    md?.addEventListener?.("devicechange", wakeAudio);
+    return () => { document.removeEventListener("visibilitychange", onVis); md?.removeEventListener?.("devicechange", wakeAudio); unlockScreen(); keep.current?.pause(); };
+  }, []);
 
   const fadeOut = () => {
     const c = ctx.current, m = master.current, stop = stopMusic.current;
@@ -172,6 +205,10 @@ export default function Timer({ guest = false }: { guest?: boolean }) {
     if (!ctx.current) ctx.current = new (window.AudioContext || (window as any).webkitAudioContext)();
     const c = ctx.current;
     if (c.state === "suspended") c.resume();
+    // 止められても自動で再開する
+    c.onstatechange = () => { if (running.current && c.state !== "running") setTimeout(wakeAudio, 300); };
+    if (!keep.current) { const a = new Audio(silentWavUrl()); a.loop = true; a.setAttribute("playsinline", ""); keep.current = a; }
+    keep.current.play().catch(() => {});
     bell(c);
     if (music !== "none" && !stopMusic.current) {
       const m = c.createGain(); m.gain.setValueAtTime(0, c.currentTime); m.gain.linearRampToValueAtTime(vol * 0.8, c.currentTime + 4); m.connect(c.destination);

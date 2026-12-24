@@ -41,7 +41,8 @@ export async function requireMember() {
   const m = await currentMember();
   if (!m) redirect("/login");
   if (m.status === "free" && !m.is_admin && !freeCampaign()) redirect("/app/upgrade");
-  if (m.status !== "active" && !m.is_admin) redirect("/left");
+  // 無料キャンペーン中は無料会員も入れる（以前は「退会済み」ページに飛んでしまっていた）
+  if (m.status !== "active" && m.status !== "free" && !m.is_admin) redirect("/left");
   return m;
 }
 export async function requireCourse() {
