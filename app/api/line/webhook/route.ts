@@ -27,9 +27,8 @@ const ARCHIVE_1220 = `▼ 公式LINE特典「村主悠真さん 対談アーカ�
 なぜあの人は、迷わず願いを叶えていくのか。
 ─ 村主悠真さんに聞く、約40年の瞑想と「虚次元」
 
-アーカイブはこちら（約1時間25分）
-https://us06web.zoom.us/rec/share/yYnyIFm4W0MGofwClip8Pybl7YFfv3v92ueOwukO_8sjDJ6tx-OT1MVk7LM3_pEb.e-XTTkpP6Fjggkoe
-パスコード：#d9%cAy=`;
+アーカイブはこちら（YouTube）
+https://youtu.be/wiUDX90mQKU`;
 
 /** 友だち追加したときのあいさつ */
 const WELCOME = `くう公式LINEへようこそ。
