@@ -45,8 +45,9 @@ export async function requireMember() {
   if (m.status !== "active" && m.status !== "free" && !m.is_admin) redirect("/left");
   return m;
 }
+/** 動画講座：講座を買った人（月額会員でなくてもOK） */
 export async function requireCourse() {
-  const m = await requireMember();
+  const m = await requireUser();
   if (!m.course_access && !m.is_admin) redirect("/app/course");
   return m;
 }

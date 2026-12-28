@@ -10,10 +10,12 @@ const back = (path: string, e: string) => redirect(`${path}?e=${encodeURICompone
 export async function login(fd: FormData) {
   const email = String(fd.get("email") || "").trim().toLowerCase();
   const password = String(fd.get("password") || "");
-  const m = await one<{ id: string; password_hash: string; status: string; is_admin: boolean }>(
-    "select id,password_hash,status,is_admin from meisou.members where email=$1", [email]);
+  const m = await one<{ id: string; password_hash: string; status: string; is_admin: boolean; course_access: boolean }>(
+    "select id,password_hash,status,is_admin,course_access from meisou.members where email=$1", [email]);
   if (!m || !(await bcrypt.compare(password, m.password_hash))) back("/login", "メールアドレスかパスワードがちがいます");
   await startSession(m!.id);
+  // 動画講座を買った人は、動画と資料のページへ
+  if (m!.course_access && !m!.is_admin) redirect("/app/course");
   if (m!.status === "free") redirect("/app/meditate");
   if (m!.status !== "active" && !m!.is_admin) redirect("/left");
   redirect("/app");

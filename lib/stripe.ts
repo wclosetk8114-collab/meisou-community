@@ -15,7 +15,7 @@ async function call(method: string, path: string, params?: Record<string, string
   return json;
 }
 
-export type PaidSession = { id: string; email: string; name: string; customer: string; subscription: string };
+export type PaidSession = { id: string; email: string; name: string; customer: string; subscription: string; amount: number; mode: string };
 
 /** 決済が完了したチェックアウトか確認して、メール等を返す */
 export async function getPaidSession(id: string): Promise<PaidSession | null> {
@@ -30,6 +30,8 @@ export async function getPaidSession(id: string): Promise<PaidSession | null> {
       name: String(s.customer_details?.name || ""),
       customer: typeof s.customer === "string" ? s.customer : s.customer?.id || "",
       subscription: typeof s.subscription === "string" ? s.subscription : s.subscription?.id || "",
+      amount: Number(s.amount_total || 0),
+      mode: String(s.mode || ""),
     };
   } catch (e: any) {
     console.error("getPaidSession", e?.message);

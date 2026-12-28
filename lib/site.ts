@@ -9,6 +9,8 @@ export const SITE = {
   course: 50000, // 税別
   courseTaxIn: 55000,
   lessonsCount: 10,
+  // Stripe の動画講座 決済リンク（55,000円・1回払い）。空のあいだは公式LINEで申し込み
+  coursePayLink: "",
   // 伴走プラン（3ヶ月・月2回オンライン・会員機能と動画講座込み）
   bansou: 100000, // 税別
   bansouTaxIn: 110000,
