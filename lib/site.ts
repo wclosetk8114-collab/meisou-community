@@ -11,7 +11,7 @@ export const SITE = {
   lessonsCount: 10,
   // Stripe の動画講座 決済リンク（55,000円・1回払い）。空のあいだは公式LINEで申し込み
   coursePayLink: "https://buy.stripe.com/7sYaEX1P1f0J3Bc67q6g80X",
-  // 伴走プラン（3ヶ月・月2回オンライン・会員機能と動画講座込み）
+  // 伴走プラン（2ヶ月・月2回オンライン・会員機能と動画講座込み）
   bansou: 100000, // 税別
   bansouTaxIn: 110000,
   bansouMonths: 2,

@@ -4,7 +4,7 @@ import { SITE, yen } from "@/lib/site";
 
 export const metadata = {
   title: `伴走プラン｜${SITE.name}`,
-  description: `3ヶ月、つっちーが月${SITE.bansouPerMonth}回オンラインでとなりを走る瞑想の伴走プラン。会員機能と瞑想 動画講座Iもすべて込み。`,
+  description: `${SITE.bansouMonths}ヶ月、つっちーが月${SITE.bansouPerMonth}回オンラインでとなりを走る瞑想の伴走プラン。会員機能と瞑想 動画講座Iもすべて込み。`,
 };
 
 const Buy = ({ wide }: { wide?: boolean }) => (

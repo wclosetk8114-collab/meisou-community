@@ -29,7 +29,7 @@ export default async function BansouStart() {
           <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.9 }}>
             <li><Link href="/app/meditate">毎日の瞑想</Link>を、5分から記録してみる</li>
             <li><Link href="/app/course">瞑想 動画講座I</Link>の第1回を見ておく</li>
-            <li>いまの悩みや、3ヶ月後になっていたい姿をメモしておく</li>
+            <li>いまの悩みや、2ヶ月後になっていたい姿をメモしておく</li>
           </ul>
         </div>
         <p style={{ textAlign: "center", marginTop: 24 }}><Link href="/app" className="btn ghost">会員ページへ</Link></p>
