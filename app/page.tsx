@@ -244,8 +244,8 @@ export default async function Home() {
                 </tbody>
               </table>
               <div style={{ textAlign: "center", marginTop: 20 }}>
-                <a href={SITE.bansouPayLink} target="_blank" rel="noreferrer" className="btn gold">伴走プランを申し込む</a>
-                <p className="muted" style={{ marginTop: 10, fontSize: 12.5 }}><Link href="/bansou">くわしい内容はこちら</Link>　／　お支払いのあと、くう公式LINEで初回の日程を決めます。</p>
+                <Link href="/apply?plan=bansou" className="btn gold">伴走プランを申し込む</Link>
+                <p className="muted" style={{ marginTop: 10, fontSize: 12.5 }}><Link href="/bansou">くわしい内容はこちら</Link>　／　カード（一括・6回分割）・銀行振込が選べます。</p>
               </div>
             </div>
           </div>

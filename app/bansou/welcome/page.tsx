@@ -11,7 +11,7 @@ export const metadata = { title: `伴走プランの準備｜${SITE.name}`, robo
 export default async function BansouWelcome({ searchParams }: { searchParams: Promise<{ session_id?: string; e?: string }> }) {
   const { session_id = "", e } = await searchParams;
   const paid = await getPaidSession(session_id);
-  const ok = !!paid && paid.mode === "payment" && paid.amount >= SITE.bansou;
+  const ok = !!paid && ((paid.mode === "payment" && paid.amount >= SITE.bansou) || (paid.mode === "subscription" && paid.amount === SITE.bansouInstallAmount));
   const used = ok && !!paid!.claimed;
   const me = await currentMember();
   return (

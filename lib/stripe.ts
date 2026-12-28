@@ -65,3 +65,22 @@ export function verifyWebhook(body: string, header: string | null): any | null {
   if (Math.abs(Date.now() / 1000 - Number(t)) > 600) return null;
   return JSON.parse(body);
 }
+
+/** 伴走プランの分割払い：決まった回数を払い終えたサブスクを、次の請求の前に止める */
+export async function finishInstallments(amount: number, count: number) {
+  if (!stripeReady()) return 0;
+  let done = 0;
+  try {
+    const subs = await call("GET", "/subscriptions?status=active&limit=100");
+    for (const sub of subs.data || []) {
+      const item = sub.items?.data?.[0];
+      if (!item || item.price?.unit_amount !== amount || item.price?.currency !== "jpy" || sub.cancel_at_period_end) continue;
+      const inv = await call("GET", `/invoices?subscription=${sub.id}&status=paid&limit=20`);
+      if ((inv.data || []).length >= count) {
+        await call("POST", `/subscriptions/${sub.id}`, { cancel_at_period_end: "true" });
+        done++;
+      }
+    }
+  } catch (e: any) { console.error("finishInstallments", e?.message); }
+  return done;
+}

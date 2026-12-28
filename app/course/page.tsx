@@ -8,11 +8,8 @@ export const metadata = {
   description: "毎日の瞑想の、その先へ。思考と視座をひろげる瞑想を、全10回の動画と資料で学ぶ講座。微分瞑想・臨場感瞑想まで。",
 };
 
-const buy = () => SITE.coursePayLink || SITE.line;
 const BuyBtn = ({ wide }: { wide?: boolean }) => (
-  <a href={buy()} target="_blank" rel="noreferrer" className="btn gold" style={wide ? { width: "100%" } : undefined}>
-    {SITE.coursePayLink ? "講座を申し込む" : "公式LINEで申し込む"}
-  </a>
+  <Link href="/apply?plan=course" className="btn gold" style={{ width: wide ? "100%" : "min(88vw,420px)", padding: "20px 28px", fontSize: 18, fontWeight: 700 }}>講座を申し込む</Link>
 );
 
 const FOR = [
@@ -39,7 +36,7 @@ const FAQ = [
   ["月額会員でなくても受講できますか？", "できます。講座だけのお申し込みでOKです。お申し込み後につくるアカウントで、瞑想の記録や育つ竜も無料で使えます。"],
   ["いつから見られますか？", "お支払いが終わったらすぐです。アカウントをつくると、そのまま動画と資料のページが開きます。次からはログインするだけで講座のページに入れます。"],
   ["第9回・第10回はどうなりますか？", "いま準備中です。公開されたら、受講中の方は追加料金なしでそのまま見られます。"],
-  ["支払い方法は？", SITE.coursePayLink ? "クレジットカードでのお支払いです（一回払い）。" : "公式LINEからお申し込みいただくと、お支払い方法をご案内します。"],
+  ["支払い方法は？", "クレジットカード（一括）か、銀行振込から選べます。お申し込みのあと、お支払いのリンクか振込先がメールで届きます。"],
   ["わからないところは質問できますか？", "できます。くうの「質問」から送ってください。つっちー本人が答えます。"],
 ];
 
@@ -98,8 +95,8 @@ export default function CourseLP() {
         <h2 style={{ marginTop: 48 }}>受講のながれ</h2>
         <div className="grid">
           {[
-            ["1", "申し込む", SITE.coursePayLink ? "下のボタンから、カードでお支払い。" : "公式LINEから申し込み。"],
-            ["2", "アカウントをつくる", "名前・メール・パスワードを入れるだけ。くうに登録済みならログインでOK。"],
+            ["1", "申し込む", "フォームに名前とメールを入れて、カードか銀行振込を選ぶ。メールでお支払い方法が届きます。"],
+            ["2", "アカウントをつくる", "カードの方はお支払いのあとそのまま登録画面へ。振込の方は入金確認後にメールでご案内します。"],
             ["3", "すぐに見られる", "動画と資料のページが開きます。次からはログインするだけ。"],
           ].map(([n, h, t]) => (
             <div className="card" key={n}><span className="tag gold">{n}</span><h3 style={{ margin: "10px 0 6px" }}>{h}</h3><p className="muted" style={{ margin: 0 }}>{t}</p></div>
@@ -115,7 +112,7 @@ export default function CourseLP() {
         <h2 style={{ marginTop: 48 }}>料金</h2>
         <div className="card" style={{ textAlign: "center" }}>
           <p className="price">{yen(SITE.course)}<small>（税別）</small></p>
-          <p className="muted" style={{ marginTop: 0 }}>税込 {yen(SITE.courseTaxIn)}・一回払い</p>
+          <p className="muted" style={{ marginTop: 0 }}>税込 {yen(SITE.courseTaxIn)}・カード一括／銀行振込</p>
           <ul style={{ textAlign: "left", margin: "16px auto 22px", maxWidth: 460, paddingLeft: 20, lineHeight: 1.9 }}>
             {INCLUDE.map((t) => <li key={t}>{t}</li>)}
           </ul>

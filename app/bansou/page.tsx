@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 const Buy = ({ wide }: { wide?: boolean }) => (
-  <a href={SITE.bansouPayLink} target="_blank" rel="noreferrer" className="btn gold" style={wide ? { width: "100%" } : undefined}>伴走プランを申し込む</a>
+  <Link href="/apply?plan=bansou" className="btn gold" style={{ width: wide ? "100%" : "min(88vw,420px)", padding: "20px 28px", fontSize: 18, fontWeight: 700 }}>伴走プランを申し込む</Link>
 );
 const total = SITE.bansouPerMonth * SITE.bansouMonths;
 
@@ -26,8 +26,9 @@ const GET = [
   ["公式LINEでの相談", "オンラインの日程調整や、ちょっとした相談はくう公式LINEで。"],
 ];
 const STEPS = [
-  ["申し込む", "下のボタンから、カードでお支払い。"],
-  ["アカウントをつくる", "名前・メール・パスワードを入れるだけ。くうに登録済みならログインでOK。"],
+  ["申し込む", "フォームに名前とメールを入れて、支払い方法（カード一括・カード6回分割・銀行振込）を選ぶだけ。"],
+  ["メールが届く", "お支払いのリンクか、振込先がメールで届きます。"],
+  ["アカウントをつくる", "カードの方は、お支払いのあとそのまま登録画面へ。振込の方は、入金確認後にメールでご案内します。"],
   ["公式LINEで日程を決める", "くう公式LINEに「伴走」と送ると、初回オンラインの日程調整がはじまります。"],
   ["伴走スタート", `初回で、いまの状態となりたい姿を整理。そこから${SITE.bansouMonths}ヶ月、となりを走ります。`],
 ];
@@ -37,7 +38,7 @@ const FAQ = [
   ["瞑想ははじめてでも大丈夫ですか？", "大丈夫です。はじめての方こそ、やり方を一緒に決められるので続けやすくなります。"],
   [`${SITE.bansouMonths}ヶ月が終わったらどうなりますか？`, `くう会員として、月額${yen(SITE.monthly)}（税込）で続けられます。続けるかどうかは、そのときに決めてOKです。`],
   ["動画講座だけ買っている場合は？", "伴走プランには動画講座が含まれています。くわしくは公式LINEでご相談ください。"],
-  ["支払い方法は？", "クレジットカードでの一回払いです。"],
+  ["支払い方法は？", `クレジットカード（一括、または${SITE.bansouInstallCount}回分割：毎月${yen(SITE.bansouInstallAmount)}）と、銀行振込（一括）から選べます。`],
 ];
 
 export default function BansouLP() {
@@ -93,7 +94,7 @@ export default function BansouLP() {
         <h2 style={{ marginTop: 48 }}>料金</h2>
         <div className="card" style={{ textAlign: "center" }}>
           <p className="price">{yen(SITE.bansou)}<small>（税別）</small></p>
-          <p className="muted" style={{ marginTop: 0 }}>税込 {yen(SITE.bansouTaxIn)}・一回払い・{SITE.bansouMonths}ヶ月</p>
+          <p className="muted" style={{ marginTop: 0 }}>税込 {yen(SITE.bansouTaxIn)}・{SITE.bansouMonths}ヶ月<br />カード一括／カード{SITE.bansouInstallCount}回分割（毎月{yen(SITE.bansouInstallAmount)}）／銀行振込</p>
           <table style={{ textAlign: "left", margin: "16px auto 22px", maxWidth: 520 }}>
             <tbody>
               <tr><th>オンライン</th><td>月{SITE.bansouPerMonth}回 × {SITE.bansouMonths}ヶ月（計{total}回）</td></tr>

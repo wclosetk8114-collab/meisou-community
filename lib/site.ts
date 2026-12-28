@@ -14,10 +14,14 @@ export const SITE = {
   // 伴走プラン（3ヶ月・月2回オンライン・会員機能と動画講座込み）
   bansou: 100000, // 税別
   bansouTaxIn: 110000,
-  bansouMonths: 3,
+  bansouMonths: 2,
   bansouPerMonth: 2,
   // Stripe の伴走プラン 決済リンク（110,000円・1回払い）
   bansouPayLink: "https://buy.stripe.com/28E6oH3X99Gpb3E8fy6g80Y",
+  // 伴走プランの分割払い（毎月18,334円×6回）
+  bansouInstallLink: "https://buy.stripe.com/28E9AT65h2dX0p03Zi6g80Z",
+  bansouInstallAmount: 18334,
+  bansouInstallCount: 6,
   // 会員向けLINEオープンチャット（会員ページだけに表示）
   openchat: "https://line.me/ti/g2/O0jG0dVL1dBCTZVCQ7psSwD3I8WQjSlBpR-Qtg?utm_source=invitation&utm_medium=link_copy&utm_campaign=default",
   // 無料のLINEオープンチャット（イベント・最新情報。だれでも入れる）

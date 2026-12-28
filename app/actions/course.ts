@@ -16,7 +16,9 @@ export async function claimCourse(fd: FormData) {
   const fail = (msg: string) => redirect(`${back}&e=${encodeURIComponent(msg)}`);
 
   const paid = await getPaidSession(sid);
-  if (!paid || paid.mode !== "payment" || paid.amount < min) fail("決済を確認できませんでした");
+  const okOnce = !!paid && paid.mode === "payment" && paid.amount >= min;
+  const okSplit = !!paid && plan === "bansou" && paid.mode === "subscription" && paid.amount === SITE.bansouInstallAmount;
+  if (!okOnce && !okSplit) fail("決済を確認できませんでした");
   if (paid!.claimed) redirect("/login");
 
   const grant = async (id: string) => {

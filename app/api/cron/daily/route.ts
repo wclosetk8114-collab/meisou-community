@@ -3,6 +3,7 @@ import { push, pushToMembers, lineReady } from "@/lib/line";
 import { myStats } from "@/lib/stats";
 import { dragonOf } from "@/lib/dragon";
 import { SITE } from "@/lib/site";
+import { finishInstallments } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -13,7 +14,9 @@ export async function GET(req: Request) {
   const auth = req.headers.get("authorization");
   const ua = req.headers.get("user-agent") || "";
   if (secret ? auth !== `Bearer ${secret}` : !ua.includes("vercel-cron")) return new Response("forbidden", { status: 403 });
-  if (!lineReady()) return Response.json({ skipped: "LINE not configured" });
+  // 0) 伴走プランの分割（6回）を払い終えた人は、自動で止める
+  const finished = await finishInstallments(SITE.bansouInstallAmount, SITE.bansouInstallCount);
+  if (!lineReady()) return Response.json({ skipped: "LINE not configured", finished });
 
   // 1) 朝のあいさつ：「今日の瞑想はしましたか？」（有料会員・無料登録の両方）
   const rows = await q<{ id: string; line_user_id: string; name: string; dragon_name: string | null }>(
@@ -49,5 +52,5 @@ export async function GET(req: Request) {
     await pushToMembers(`【明日】月1回 思想講座\n「${l.title}」\n${l.t}〜 オンライン\n\n参加URLはこちら\n${SITE.url}/app/live`, undefined, true);
     await q("update meisou.live_sessions set notified_at=now() where id=$1", [l.id]);
   }
-  return Response.json({ sent, lives: lives.length });
+  return Response.json({ sent, lives: lives.length, finished });
 }

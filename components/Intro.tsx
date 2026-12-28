@@ -25,12 +25,46 @@ export default function Intro() {
             <p className="label"><b>01</b> About 虚次元</p>
             <h2>虚次元（きょじげん）とは</h2>
             <p className="big-quote">目に見える世界は、<br />ほんの一部。<br />見えない次元まで、<span className="gold">視座をひろげる</span>。</p>
-            <hr className="hair" />
-            <p>虚次元は、村主悠真さんが提唱している「世界のとらえ方」です。</p>
-            <p>わたしたちがふだん見ているのは、目に見える「実」の世界。でも世界には、目に見えない「虚」の次元もあります。数学で、目に見えない「虚数」があるからこそ、数の世界がひろがったのと同じです。</p>
-            <p>見えている世界だけで考えると、答えはせまくなります。見えない次元まで含めて世界をとらえると、思考がひろがり、視座が上がり、抽象度が上がる。虚次元は、そのための考え方です。</p>
-            <p>この考え方の土台にある「拡張虚数理論」は、2026年5月に論文として、CERNが運営する国際学術リポジトリ「Zenodo」で公開されています。<a href="https://doi.org/10.5281/zenodo.20095255" target="_blank" rel="noreferrer">論文を見る</a></p>
-            <p>この場所の瞑想は、虚次元からヒントをもらっています。でも、虚次元を知らなくても大丈夫。だれでも、そのまま始められます。</p>
+            <p className="muted" style={{ marginTop: 18 }}>5つのポイントで、かんたんに説明します。</p>
+            <ol className="kj-list">
+              <li>
+                <span className="kj-no">1</span>
+                <div><h3>村主悠真さんが提唱する「世界のとらえ方」</h3>
+                <p>虚次元は、村主悠真さんが提唱している考え方です。むずかしい修行や信仰ではなく、「世界をどう見るか」のメガネのようなものです。</p></div>
+              </li>
+              <li>
+                <span className="kj-no">2</span>
+                <div><h3>世界は「実」と「虚」でできている</h3>
+                <p>わたしたちがふだん見ているのは、目に見えて体験できる「実」の世界。でも世界には、目に見えない「虚」の次元もあります。数学で、目に見えない「虚数」があるからこそ、数の世界がひろがったのと同じです。</p></div>
+              </li>
+              <li>
+                <span className="kj-no">3</span>
+                <div><h3>見えない次元まで入れると、視座がひろがる</h3>
+                <p>見えている世界だけで考えると、答えはせまくなりがち。見えない次元まで含めて世界をとらえると、</p>
+                <p className="kj-chips"><span>思考がひろがる</span><span>視座が上がる</span><span>抽象度が上がる</span></p></div>
+              </li>
+              <li>
+                <span className="kj-no">4</span>
+                <div><h3>土台は「拡張虚数理論」</h3>
+                <p>この考え方の土台にある「拡張虚数理論」は、2026年5月に論文として、CERNが運営する国際学術リポジトリ「Zenodo」で公開されています。</p>
+                <p><a href="https://doi.org/10.5281/zenodo.20095255" target="_blank" rel="noreferrer">論文を見る →</a></p></div>
+              </li>
+              <li>
+                <span className="kj-no">5</span>
+                <div><h3>知らなくても、そのまま始められる</h3>
+                <p>くうの瞑想は、虚次元からヒントをもらっています。でも、虚次元を知らなくても大丈夫。まずは毎日の瞑想で頭を静かにすること。そこが、視座がひろがる入口です。</p></div>
+              </li>
+            </ol>
+            <style>{`
+              .kj-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
+              .kj-list li{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);border-radius:18px;padding:18px 20px}
+              .kj-no{flex:0 0 44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:24px;
+                color:#fff;background:linear-gradient(135deg,#6fb0ee,#3b6db5)}
+              .kj-list h3{margin:6px 0 6px;font-size:17px}
+              .kj-list p{margin:0 0 6px;font-size:14.5px;line-height:1.85}
+              .kj-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px!important}
+              .kj-chips span{font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(235,245,255,.9);border:1px solid rgba(120,170,230,.45);color:#2f5a94}
+            `}</style>
           </div>
         </section>
 
