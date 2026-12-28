@@ -16,6 +16,8 @@ export const SITE = {
   bansouTaxIn: 110000,
   bansouMonths: 3,
   bansouPerMonth: 2,
+  // Stripe の伴走プラン 決済リンク（110,000円・1回払い）
+  bansouPayLink: "https://buy.stripe.com/28E6oH3X99Gpb3E8fy6g80Y",
   // 会員向けLINEオープンチャット（会員ページだけに表示）
   openchat: "https://line.me/ti/g2/O0jG0dVL1dBCTZVCQ7psSwD3I8WQjSlBpR-Qtg?utm_source=invitation&utm_medium=link_copy&utm_campaign=default",
   // 無料のLINEオープンチャット（イベント・最新情報。だれでも入れる）

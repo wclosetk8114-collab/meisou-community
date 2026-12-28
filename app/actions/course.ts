@@ -10,18 +10,22 @@ import { SITE } from "@/lib/site";
 export async function claimCourse(fd: FormData) {
   const sid = String(fd.get("session_id") || "").trim();
   const how = String(fd.get("how") || "new");
-  const back = `/course/welcome?session_id=${encodeURIComponent(sid)}`;
+  const plan = String(fd.get("plan") || "course") === "bansou" ? "bansou" : "course";
+  const min = plan === "bansou" ? SITE.bansou : SITE.course;
+  const back = `/${plan}/welcome?session_id=${encodeURIComponent(sid)}`;
   const fail = (msg: string) => redirect(`${back}&e=${encodeURIComponent(msg)}`);
 
   const paid = await getPaidSession(sid);
-  if (!paid || paid.mode !== "payment" || paid.amount < SITE.course) fail("決済を確認できませんでした");
+  if (!paid || paid.mode !== "payment" || paid.amount < min) fail("決済を確認できませんでした");
   if (paid!.claimed) redirect("/login");
 
   const grant = async (id: string) => {
     await q("update meisou.members set course_access=true where id=$1", [id]);
+    // 伴走プラン：会員機能もすべて使えるようにする
+    if (plan === "bansou") await q("update meisou.members set status='active', canceled_at=null where id=$1 and status in ('free','canceled')", [id]);
     await markClaimed(paid!.id, id);
     await startSession(id);
-    redirect("/app/course");
+    redirect(plan === "bansou" ? "/bansou/start" : "/app/course");
   };
 
   const me = await currentMember();

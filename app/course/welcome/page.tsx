@@ -41,6 +41,7 @@ export default async function CourseWelcome({ searchParams }: { searchParams: Pr
             {me && (
               <form action={claimCourse} className="card" style={{ marginTop: 20, textAlign: "center" }}>
                 <input type="hidden" name="session_id" value={paid!.id} />
+                <input type="hidden" name="plan" value="course" />
                 <input type="hidden" name="how" value="me" />
                 <p style={{ margin: "0 0 12px" }}><b>{me.name}</b> さんとしてログイン中です</p>
                 <button className="btn" style={{ width: "100%" }}>このアカウントで受講をはじめる</button>
@@ -48,6 +49,7 @@ export default async function CourseWelcome({ searchParams }: { searchParams: Pr
             )}
             <form action={claimCourse} className="card" style={{ marginTop: 20 }}>
               <input type="hidden" name="session_id" value={paid!.id} />
+                <input type="hidden" name="plan" value="course" />
               <input type="hidden" name="how" value="new" />
               <p className="label"><b>はじめての方</b></p>
               <h2 style={{ fontSize: 20 }}>アカウントをつくる</h2>
@@ -62,6 +64,7 @@ export default async function CourseWelcome({ searchParams }: { searchParams: Pr
             </form>
             <form action={claimCourse} className="card flat" style={{ marginTop: 16 }}>
               <input type="hidden" name="session_id" value={paid!.id} />
+                <input type="hidden" name="plan" value="course" />
               <input type="hidden" name="how" value="login" />
               <p className="label"><b>くうに登録済みの方</b></p>
               <p className="muted" style={{ marginTop: 0 }}>いつものメールアドレスとパスワードでログインすると、そのアカウントで受講できます。</p>

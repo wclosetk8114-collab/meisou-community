@@ -165,19 +165,18 @@ export default async function Home() {
                 </>)}
               </div>
               <div className="card">
-                <p className="en">Video course <span className="soon-tag">Coming soon</span></p>
-                <h3 style={{ margin: "4px 0" }}>動画講座プラン</h3>
+                <p className="en">Video course</p>
+                <h3 style={{ margin: "4px 0" }}>瞑想 動画講座I</h3>
                 <p className="price" style={{ fontSize: 34 }}>{yen(SITE.course)}<small>（税別）／税込 {yen(SITE.courseTaxIn)}</small></p>
                 <p className="muted">全{SITE.lessonsCount}回の動画と資料で、思考と視座をひろげる瞑想を体系的に学びたい人へ。くり返し見られます。</p>
-                <span className="btn ghost" style={{ opacity: .6, cursor: "default" }}>準備中</span>
-                <a href={SITE.line} target="_blank" rel="noreferrer" className="muted" style={{ fontSize: 12.5, display: "block", marginTop: 8 }}>公開のお知らせをLINEで受け取る</a>
+                <Link href="/course" className="btn ghost">くわしく見る</Link>
               </div>
               <div className="card" style={{ background: "linear-gradient(160deg,#0f1c3a,#24427e)", color: "#fff", border: "1px solid rgba(255,255,255,.2)" }}>
-                <p className="en" style={{ color: "#bcd8f7" }}>Accompany <span className="soon-tag dark">Coming soon</span></p>
+                <p className="en" style={{ color: "#bcd8f7" }}>Accompany</p>
                 <h3 style={{ margin: "4px 0", color: "#fff" }}>伴走プラン</h3>
                 <p className="price" style={{ fontSize: 34, color: "#fff" }}>{yen(SITE.bansou)}<small style={{ color: "rgba(230,240,255,.8)" }}>／{SITE.bansouMonths}ヶ月（税別）</small></p>
                 <p style={{ color: "rgba(230,240,255,.85)", fontSize: 13.5 }}>つっちーと月{SITE.bansouPerMonth}回のオンラインで、本気で変わりたい人へ。会員の機能と動画講座もすべて込み。{SITE.bansouMonths}ヶ月後からは月額{yen(SITE.monthly)}に。</p>
-                <a href="#bansou" className="btn" style={{ background: "#fff", color: "#0f1c3a", borderColor: "#fff" }}>準備中・くわしく見る</a>
+                <Link href="/bansou" className="btn" style={{ background: "#fff", color: "#0f1c3a", borderColor: "#fff" }}>くわしく見る</Link>
               </div>
             </div>
             <div className="card" style={{ marginTop: 18, overflowX: "auto" }}>
@@ -227,7 +226,7 @@ export default async function Home() {
         <section id="bansou" className="section" style={{ paddingTop: 20 }}>
           <div className="narrow">
             <p className="label"><b>09</b> Accompany</p>
-            <h2>伴走プラン <span className="soon-tag">Coming soon</span></h2>
+            <h2>伴走プラン</h2>
             <p>ひとりで続けるより、確実に変わりたい人へ。<br />{SITE.bansouMonths}ヶ月間、つっちーが月{SITE.bansouPerMonth}回オンラインでとなりを走ります。</p>
             <div className="flow" style={{ marginTop: 20, gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))" }}>
               <div><h3>手放す</h3><p className="muted">いま頭の中にあるものを一緒に整理。あなたに合う瞑想のやり方を決めます。</p></div>
@@ -245,9 +244,8 @@ export default async function Home() {
                 </tbody>
               </table>
               <div style={{ textAlign: "center", marginTop: 20 }}>
-                <p className="mincho" style={{ fontSize: 18, margin: "0 0 12px" }}>ただいま準備中です</p>
-                <a href={SITE.line} target="_blank" rel="noreferrer" className="btn gold">公開のお知らせをLINEで受け取る</a>
-                <p className="muted" style={{ marginTop: 10, fontSize: 12.5 }}>はじまったら、くう公式LINEでいちばんにお知らせします。</p>
+                <a href={SITE.bansouPayLink} target="_blank" rel="noreferrer" className="btn gold">伴走プランを申し込む</a>
+                <p className="muted" style={{ marginTop: 10, fontSize: 12.5 }}><Link href="/bansou">くわしい内容はこちら</Link>　／　お支払いのあと、くう公式LINEで初回の日程を決めます。</p>
               </div>
             </div>
           </div>

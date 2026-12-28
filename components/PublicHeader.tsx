@@ -10,7 +10,7 @@ export default function PublicHeader({ dark = false }: { dark?: boolean }) {
           <Link href="/media">メディア</Link>
           <Link href="/try">無料で瞑想</Link>
           <Link href="/course" className="pc">動画講座</Link>
-          <Link href="/#bansou" className="pc">伴走講座</Link>
+          <Link href="/bansou" className="pc">伴走プラン</Link>
           <Link href="/login">ログイン</Link>
         </nav>
       </div>
