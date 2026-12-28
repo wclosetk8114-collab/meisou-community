@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: `1月1日スタート 瞑想31日間チャレンジ（無料）｜${SITE.name}`,
   description: "2027年1月1日から31日間、毎日5分の瞑想をみんなで続ける無料チャレンジ。参加は無料のLINEオープンチャットから。",
-  openGraph: { title: "1月1日スタート 瞑想31日間チャレンジ（無料）", description: "毎日5分、31日間。みんなで続ける瞑想チャレンジ。" },
+  openGraph: { title: "1月1日スタート 瞑想31日間チャレンジ（無料）", description: "毎日5分、31日間。みんなで続ける瞑想チャレンジ。", images: ["/challenge/kv.webp"] },
 };
 
 const Join = ({ wide }: { wide?: boolean }) => (
@@ -35,14 +35,24 @@ export default function Challenge() {
   return (
     <>
       <PublicHeader />
-      <main className="narrow" style={{ paddingTop: 48, paddingBottom: 60, maxWidth: 760 }}>
+      <section style={{ position: "relative", overflow: "hidden", color: "#fff", textAlign: "center" }}>
+        <picture>
+          <source media="(max-width: 640px)" srcSet="/challenge/kv-sp.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/challenge/kv.webp" alt="夜明けの丘で瞑想する人と、31日をあらわす光の道" style={{ display: "block", width: "100%", height: "min(88vh, 760px)", objectFit: "cover", objectPosition: "center bottom" }} />
+        </picture>
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,18,44,.55) 0%, rgba(10,18,44,.15) 45%, rgba(10,18,44,0) 70%)" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: "clamp(28px, 7vh, 72px)", padding: "0 20px" }}>
+          <p className="en" style={{ color: "#f3dfae" }}>31 DAYS MEDITATION CHALLENGE</p>
+          <p style={{ display: "inline-block", margin: "14px 0 0", padding: "4px 16px", border: "1px solid rgba(255,255,255,.6)", borderRadius: 999, fontSize: 13, letterSpacing: ".12em" }}>2027.1.1 START・参加無料</p>
+          <h1 style={{ color: "#fff", fontSize: "clamp(30px,6vw,54px)", margin: "16px 0 10px", textShadow: "0 2px 18px rgba(0,0,0,.35)" }}>瞑想31日間チャレンジ</h1>
+          <p className="mincho" style={{ color: "#fff", fontSize: "clamp(17px,3vw,24px)", margin: 0, textShadow: "0 2px 12px rgba(0,0,0,.4)" }}>新しい年は、静けさからはじめよう。</p>
+        </div>
+      </section>
+      <main className="narrow" style={{ paddingTop: 36, paddingBottom: 60, maxWidth: 760 }}>
         <section style={{ textAlign: "center" }}>
-          <p className="en">31 DAYS MEDITATION CHALLENGE</p>
-          <p className="tag gold" style={{ marginTop: 12 }}>2027.1.1 START・参加無料</p>
-          <h1 style={{ fontSize: "clamp(28px,5.5vw,42px)", margin: "14px 0" }}>瞑想31日間チャレンジ</h1>
-          <p className="mincho" style={{ fontSize: "clamp(18px,3vw,22px)", margin: "0 0 14px" }}>新しい年は、静けさからはじめよう。</p>
           <p>1月1日から31日間、毎日5分。<br />ひとりだと続かない瞑想を、みんなで続けるチャレンジです。</p>
-          <div style={{ margin: "24px 0 8px" }}><Join /></div>
+          <div style={{ margin: "20px 0 8px" }}><Join /></div>
           <p className="muted" style={{ fontSize: 13 }}>LINEのオープンチャットに入るだけ。ニックネームで参加できます。</p>
         </section>
 
