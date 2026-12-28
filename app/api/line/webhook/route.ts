@@ -5,6 +5,7 @@ import { answerWithAI } from "@/lib/knowledge";
 import { linkUrl } from "@/lib/linelink";
 import { dragonOf, eggOf, HATCH_MIN } from "@/lib/dragon";
 import { SITE } from "@/lib/site";
+import { grantPlan } from "@/lib/grant";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -125,6 +126,15 @@ async function handle(ev: any) {
 
   const m = await one<{ id: string; name: string; status: string; is_admin: boolean }>(
     "select id, name, status, is_admin from meisou.members where line_user_id=$1", [uid]);
+
+  // 管理者だけ：銀行振込の入金確認 →「入金 講座 メール 名前」「入金 伴走 メール 名前」
+  if (m?.is_admin && /^入金/.test(t)) {
+    const mm = t.match(/^入金\s*(講座|動画講座|伴走)\s+(\S+@\S+)(?:\s+(.+))?$/);
+    if (!mm) return reply(rt, "入金の確認は、こう送ってください。\n\n入金 講座 メールアドレス 名前\n入金 伴走 メールアドレス 名前\n\n（例）入金 伴走 hanako@example.com 山田花子");
+    const r = await grantPlan(mm[2], mm[1] === "伴走" ? "bansou" : "course", mm[3]);
+    if (!r.ok) return reply(rt, r.msg);
+    return reply(rt, `${r.name}さんの「${mm[1] === "伴走" ? "伴走プラン" : "動画講座"}」を開きました。\n${r.created ? "アカウントを新しく作りました。" : "前からあるアカウントに追加しました。"}\n本人へのメール：${r.mailed ? "送信済み" : "未送信（メール設定がまだ）"}${!r.mailed && r.tempPass ? `\n\n本人に伝えてください\nログイン：${SITE.url}/login\nメール：${mm[2]}\nパスワード：${r.tempPass}` : ""}`);
+  }
 
   // パスワードを忘れた
   if (/^(パスワード|ぱすわーど)/.test(t)) {
