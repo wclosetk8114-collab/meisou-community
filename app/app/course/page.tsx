@@ -10,7 +10,7 @@ export default async function CourseHome() {
   return (
     <>
       <p className="en">MEDITATION COURSE</p>
-      <h1 style={{ fontSize: 28 }}>瞑想 動画講座（全{SITE.lessonsCount}回）</h1>
+      <h1 style={{ fontSize: 28 }}>瞑想 動画講座I（全{SITE.lessonsCount}回）</h1>
       {!ok && (
         <div className="card" style={{ marginBottom: 20, background: "linear-gradient(135deg,#fff,#f8f1e1)" }}>
           <p style={{ margin: 0 }}>この講座は別のお申し込みです。<b>{yen(SITE.course)}（税別）</b>／税込 {yen(SITE.courseTaxIn)}</p>

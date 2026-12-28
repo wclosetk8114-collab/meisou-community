@@ -4,7 +4,7 @@ import { SITE, yen } from "@/lib/site";
 import { LESSONS, RELEASED } from "@/lib/course";
 
 export const metadata = {
-  title: `瞑想 動画講座｜${SITE.name}`,
+  title: `瞑想 動画講座I｜${SITE.name}`,
   description: "毎日の瞑想の、その先へ。思考と視座をひろげる瞑想を、全10回の動画と資料で学ぶ講座。微分瞑想・臨場感瞑想まで。",
 };
 
@@ -50,7 +50,7 @@ export default function CourseLP() {
       <main className="narrow" style={{ paddingTop: 48, paddingBottom: 60, maxWidth: 760 }}>
         <section style={{ textAlign: "center" }}>
           <p className="en">MEDITATION COURSE</p>
-          <h1 style={{ fontSize: "clamp(28px,5vw,40px)", margin: "8px 0 14px" }}>瞑想 動画講座</h1>
+          <h1 style={{ fontSize: "clamp(28px,5vw,40px)", margin: "8px 0 14px" }}>瞑想 動画講座I</h1>
           <p className="mincho" style={{ fontSize: "clamp(18px,3vw,22px)", margin: "0 0 14px" }}>静けさの、その先へ。</p>
           <p>毎日の瞑想で、頭がからっぽになってきたら次の段階へ。<br />思考と視座をひろげる瞑想を、全{SITE.lessonsCount}回の動画と資料で学びます。</p>
           <div className="row" style={{ justifyContent: "center", margin: "18px 0 24px" }}>

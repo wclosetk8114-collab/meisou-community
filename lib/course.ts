@@ -1,4 +1,4 @@
-// 瞑想 動画講座の中身（LP・講座ページ・取り込みで共通）
+// 瞑想 動画講座Iの中身（LP・講座ページ・取り込みで共通）
 const DOC = (id: string) => `https://docs.google.com/document/d/${id}/view`;
 const SLIDE = (id: string) => `https://docs.google.com/presentation/d/${id}/view`;
 const FILE = (id: string) => `https://drive.google.com/file/d/${id}/view`;
@@ -21,7 +21,6 @@ export const LESSONS: Lesson[] = [
   { no: 5, title: "自我がほどけて、本来の自分がひらく", time: "1時間32分", video: "https://youtu.be/3FzV_liQ04s",
     desc: "役割や評価でかためてきた自分がゆらぐとき、なにが起きているのか。自我・真我・無我と、進化のプロセスを段階で理解します。自分でつけている「能力の天井」のはずし方、視座のひろげ方、俯瞰日記のワーク。",
     materials: [
-      { label: "第5回 資料", url: DOC("16ytN5H-cZvFTOkaR3rikQqPmrDAzEi393Bo18VYzhQs") },
       { label: "スライド「自我と真我と無我」", url: FILE("1Hits4xOgGPwiK8wQiMcyek8P69axYel3") },
     ] },
   { no: 6, title: "力が出やすくなる条件と「次元の地図」", time: "1時間1分", video: "https://youtu.be/BKW85gVJepY",
@@ -39,7 +38,7 @@ export const LESSONS: Lesson[] = [
       { label: "臨場感瞑想 資料", url: DOC("12IlZK6SO_7wrW_0oqoXZhbZo1MSFFwQj2WFfjEBeYTc") },
       { label: "第8回 スライド", url: SLIDE("1A9GQlDsdX3_hHDJPg1B_GsPtg7PmhK9KSAfiLrOHaNI") },
     ] },
-  { no: 9, title: "虚次元瞑想", time: "", video: "", desc: "準備中です。公開したら、受講中の方はそのまま見られます。", materials: [] },
-  { no: 10, title: "（準備中）", time: "", video: "", desc: "準備中です。公開したら、受講中の方はそのまま見られます。", materials: [] },
+  { no: 9, title: "虚次元瞑想 パート1", time: "", video: "", desc: "準備中です。公開したら、受講中の方はそのまま見られます。", materials: [] },
+  { no: 10, title: "虚次元瞑想 パート2", time: "", video: "", desc: "準備中です。公開したら、受講中の方はそのまま見られます。", materials: [] },
 ];
 export const RELEASED = LESSONS.filter((l) => l.video).length;

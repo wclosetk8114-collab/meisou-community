@@ -22,7 +22,7 @@ const compare: [string, boolean, boolean, boolean, boolean][] = [
   ["つっちーAIに質問（無料登録で）", true, true, false, true],
   ["LINEで毎日のお知らせ・記録", false, true, false, true],
   ["会員向けオープンチャット", false, true, false, true],
-  ["瞑想 動画講座（全10回）", false, false, true, true],
+  ["瞑想 動画講座I（全10回）", false, false, true, true],
   ["つっちーと月2回のオンライン伴走", false, false, false, true],
 ];
 
@@ -220,7 +220,7 @@ export default async function Home() {
               </div>
               <p className="muted" style={{ marginTop: 18, fontSize: 12.5 }}>退会はマイページからいつでも。退会すると会員ページは見られなくなります。</p>
             </div>
-            <p style={{ marginTop: 34 }}><Link href="/course">もっと深めたい方へ　動画講座（全{SITE.lessonsCount}回）・Coming soon</Link></p>
+            <p style={{ marginTop: 34 }}><Link href="/course">もっと深めたい方へ　瞑想 動画講座I（全{SITE.lessonsCount}回）</Link></p>
           </div>
         </section>
 
@@ -239,7 +239,7 @@ export default async function Home() {
                 <tbody>
                   <tr><th>期間</th><td>{SITE.bansouMonths}ヶ月</td></tr>
                   <tr><th>オンライン</th><td>月{SITE.bansouPerMonth}回 × {SITE.bansouMonths}ヶ月（計{SITE.bansouPerMonth * SITE.bansouMonths}回）</td></tr>
-                  <tr><th>込みのもの</th><td>くう会員のすべての機能／瞑想 動画講座（全{SITE.lessonsCount}回・資料つき）</td></tr>
+                  <tr><th>込みのもの</th><td>くう会員のすべての機能／瞑想 動画講座I（全{SITE.lessonsCount}回・資料つき）</td></tr>
                   <tr><th>料金</th><td><b>{yen(SITE.bansou)}</b>（税別）／税込 {yen(SITE.bansouTaxIn)}</td></tr>
                   <tr><th>{SITE.bansouMonths}ヶ月のあと</th><td>くう会員として、月額 {yen(SITE.monthly)}（税込）で続けられます</td></tr>
                 </tbody>
