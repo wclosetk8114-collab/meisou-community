@@ -17,7 +17,7 @@ export default async function Start() {
       </div>
       <div className="card" style={{ marginTop: 16 }}>
         <p className="label"><b>STEP 2</b> くう公式LINEを友だち追加</p>
-        <p className="muted">毎晩の瞑想リマインド・新しい記事・思想講座のお知らせが届きます。</p>
+        <p className="muted">毎朝7時の瞑想のお知らせ・新しい記事・思想講座のお知らせが届きます。</p>
         <a href={SITE.line} target="_blank" rel="noreferrer" className="btn noarrow" style={{ background: "#06c755", borderColor: "#06c755", width: "100%" }}>公式LINEを友だち追加する</a>
         <p className="muted" style={{ fontSize: 12.5, marginTop: 10 }}>追加したあと、<Link href="/app/account#line">マイページ</Link>のコードを送ると、LINEから瞑想の記録もできます。</p>
       </div>

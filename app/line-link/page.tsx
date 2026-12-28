@@ -23,7 +23,7 @@ export default async function LineLinkPage({ searchParams }: { searchParams: Pro
           </div>
         ) : (
           <>
-            <p className="muted">つなぐと、LINEで瞑想の記録・質問・毎晩のお知らせが使えるようになります。</p>
+            <p className="muted">つなぐと、LINEで瞑想の記録・質問・毎朝7時のお知らせが使えるようになります。</p>
             <div className="card" id="login">
               <h3 style={{ marginTop: 0 }}>会員の方：ログインしてつなぐ</h3>
               <p className="muted" style={{ marginTop: 0 }}>無料登録の方もこちら。</p>
