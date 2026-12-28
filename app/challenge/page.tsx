@@ -56,14 +56,14 @@ export default function Challenge() {
         <style>{`
           .ch-hero{position:relative;overflow:hidden;color:#fff;text-align:center;min-height:min(86vh,720px);display:flex;align-items:center;justify-content:center;
             background:linear-gradient(180deg,#0b1430 0%,#16285a 38%,#3d5f9e 66%,#c9a983 88%,#f1d6a8 100%)}
-          .ch-sun{position:absolute;left:50%;bottom:-38%;width:120vmax;height:120vmax;transform:translateX(-50%);border-radius:50%;
-            background:radial-gradient(circle at 50% 50%,rgba(255,236,200,.55) 0%,rgba(255,214,160,.18) 22%,rgba(255,214,160,0) 42%)}
-          .ch-ring{position:absolute;left:50%;top:50%;width:min(78vw,520px);height:min(78vw,520px);transform:translate(-50%,-54%);animation:chspin 120s linear infinite}
-          @keyframes chspin{to{transform:translate(-50%,-54%) rotate(360deg)}}
+          .ch-sun{position:absolute;left:50%;bottom:-260px;width:900px;height:520px;transform:translateX(-50%);border-radius:50%;
+            background:radial-gradient(ellipse at 50% 50%,rgba(255,240,210,.85) 0%,rgba(255,214,160,.35) 35%,rgba(255,214,160,0) 70%);filter:blur(8px)}
+          .ch-ring{position:absolute;left:50%;top:50%;width:min(78vw,520px);height:min(78vw,520px);transform:translate(-50%,-56%);animation:chspin 120s linear infinite}
+          @keyframes chspin{to{transform:translate(-50%,-56%) rotate(360deg)}}
           .ch-inner{position:relative;padding:60px 20px}
           .ch-en{font-family:"Cormorant Garamond",serif;letter-spacing:.42em;font-size:12px;color:#f3d9a4;margin:0}
-          .ch-num{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(110px,22vw,190px);line-height:.9;margin:10px 0 0;letter-spacing:.02em}
-          .ch-num span{display:block;font-size:clamp(14px,2.2vw,18px);letter-spacing:.6em;margin-top:6px;color:rgba(255,255,255,.75);font-style:italic}
+          .ch-num{font-family:"Cormorant Garamond",serif;font-weight:300;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-size:clamp(110px,22vw,190px);line-height:.9;margin:10px 0 0;letter-spacing:.02em}
+          .ch-num span{display:block;font-size:clamp(14px,2.2vw,18px);letter-spacing:.6em;margin-top:18px;padding-left:.6em;color:rgba(255,255,255,.75);font-style:italic}
           .ch-title{color:#fff;font-size:clamp(24px,4.6vw,38px);margin:26px 0 10px;letter-spacing:.12em;font-weight:500}
           .ch-copy{font-family:"Shippori Mincho",serif;font-size:clamp(15px,2.6vw,19px);margin:0;color:rgba(255,255,255,.9);letter-spacing:.08em}
           .ch-date{display:inline-block;margin:22px 0 0;padding:7px 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:13px;letter-spacing:.16em;background:rgba(255,255,255,.06)}
