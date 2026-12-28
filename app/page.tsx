@@ -251,7 +251,7 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      <footer><a href={SITE.freeOpenchat} target="_blank" rel="noreferrer">無料オープンチャット（イベント・最新情報）</a><br /><br />© {SITE.en}</footer>
+      <footer><a href={SITE.freeOpenchat} target="_blank" rel="noreferrer">無料オープンチャット（イベント・最新情報）</a><br /><Link href="/tokushoho">特定商取引法に基づく表記</Link><br /><br />© {SITE.en}</footer>
     </>
   );
 }

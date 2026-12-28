@@ -145,7 +145,7 @@ export default function Challenge() {
           <Join />
         </section>
       </main>
-      <footer>© {SITE.name}</footer>
+      <footer><Link href="/tokushoho">特定商取引法に基づく表記</Link><br /><br />© {SITE.name}</footer>
     </>
   );
 }

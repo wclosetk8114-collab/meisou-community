@@ -122,7 +122,7 @@ export default function BansouLP() {
         </section>
         <p style={{ textAlign: "center", marginTop: 28 }}><Link href="/course" className="btn ghost">動画講座だけ見たい方はこちら</Link></p>
       </main>
-      <footer>© {SITE.name}</footer>
+      <footer><Link href="/tokushoho">特定商取引法に基づく表記</Link><br /><br />© {SITE.name}</footer>
     </>
   );
 }

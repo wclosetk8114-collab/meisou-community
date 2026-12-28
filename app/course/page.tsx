@@ -139,7 +139,7 @@ export default function CourseLP() {
         </section>
         <p style={{ textAlign: "center", marginTop: 28 }}><Link href="/login" className="btn ghost">受講中の方はログイン</Link></p>
       </main>
-      <footer>© {SITE.name}</footer>
+      <footer><Link href="/tokushoho">特定商取引法に基づく表記</Link><br /><br />© {SITE.name}</footer>
     </>
   );
 }
