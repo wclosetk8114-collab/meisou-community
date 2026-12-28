@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { one, q } from "@/lib/db";
 import { currentMember, startSession } from "@/lib/auth";
-import { getPaidSession } from "@/lib/stripe";
+import { getPaidSession, markClaimed } from "@/lib/stripe";
 import { SITE } from "@/lib/site";
 
 /** 動画講座の決済が終わった人を、講座を見られる状態にする（新規登録・ログイン・ログイン中のどれでもOK） */
@@ -15,11 +15,11 @@ export async function claimCourse(fd: FormData) {
 
   const paid = await getPaidSession(sid);
   if (!paid || paid.mode !== "payment" || paid.amount < SITE.course) fail("決済を確認できませんでした");
-  const used = await one("select id from meisou.members where course_session_id=$1", [paid!.id]);
-  if (used) redirect("/login");
+  if (paid!.claimed) redirect("/login");
 
   const grant = async (id: string) => {
-    await q("update meisou.members set course_access=true, course_session_id=$1 where id=$2", [paid!.id, id]);
+    await q("update meisou.members set course_access=true where id=$1", [id]);
+    await markClaimed(paid!.id, id);
     await startSession(id);
     redirect("/app/course");
   };

@@ -2,7 +2,6 @@ import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import { SITE } from "@/lib/site";
 import { getPaidSession } from "@/lib/stripe";
-import { one } from "@/lib/db";
 import { currentMember } from "@/lib/auth";
 import { claimCourse } from "../../actions/course";
 
@@ -13,7 +12,7 @@ export default async function CourseWelcome({ searchParams }: { searchParams: Pr
   const { session_id = "", e } = await searchParams;
   const paid = await getPaidSession(session_id);
   const ok = !!paid && paid.mode === "payment" && paid.amount >= SITE.course;
-  const used = ok ? await one("select id from meisou.members where course_session_id=$1", [paid!.id]).catch(() => null) : null;
+  const used = ok && !!paid!.claimed;
   const me = await currentMember();
   return (
     <>

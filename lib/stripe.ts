@@ -15,7 +15,7 @@ async function call(method: string, path: string, params?: Record<string, string
   return json;
 }
 
-export type PaidSession = { id: string; email: string; name: string; customer: string; subscription: string; amount: number; mode: string };
+export type PaidSession = { id: string; email: string; name: string; customer: string; subscription: string; amount: number; mode: string; claimed: string };
 
 /** 決済が完了したチェックアウトか確認して、メール等を返す */
 export async function getPaidSession(id: string): Promise<PaidSession | null> {
@@ -32,11 +32,18 @@ export async function getPaidSession(id: string): Promise<PaidSession | null> {
       subscription: typeof s.subscription === "string" ? s.subscription : s.subscription?.id || "",
       amount: Number(s.amount_total || 0),
       mode: String(s.mode || ""),
+      claimed: String(s.metadata?.kuu_claimed || ""),
     };
   } catch (e: any) {
     console.error("getPaidSession", e?.message);
     return null;
   }
+}
+
+/** 動画講座の決済を「受講登録済み」にする（同じ決済で2回登録できないように） */
+export async function markClaimed(id: string, memberId: string) {
+  if (!stripeReady()) return;
+  try { await call("POST", `/checkout/sessions/${id}`, { "metadata[kuu_claimed]": memberId }); } catch (e: any) { console.error("markClaimed", e?.message); }
 }
 
 export async function cancelSubscription(subId: string) {
