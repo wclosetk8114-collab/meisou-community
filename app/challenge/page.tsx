@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const Join = ({ wide }: { wide?: boolean }) => (
-  <a href={SITE.freeOpenchat} target="_blank" rel="noreferrer" className="btn gold" style={wide ? { width: "100%" } : undefined}>無料で参加する（オープンチャット）</a>
+  <a href={SITE.freeOpenchat} target="_blank" rel="noreferrer" className="btn gold" style={{ width: wide ? "100%" : "min(88vw,420px)", padding: "22px 30px", fontSize: 19, fontWeight: 700, letterSpacing: ".1em" }}>無料で参加する</a>
 );
 
 const WEEKS = [
@@ -81,7 +81,7 @@ export default function Challenge() {
           .ch-copy{font-family:"Shippori Mincho",serif;font-size:clamp(15px,2.4vw,18px);margin:0;color:rgba(255,255,255,.88);letter-spacing:.1em}
           .ch-meta{display:flex;align-items:center;gap:14px;margin:26px 0 0;font-size:13px;letter-spacing:.14em;color:rgba(255,255,255,.9)}
           .ch-meta i{width:4px;height:4px;border-radius:50%;background:#f3d9a4;display:inline-block}
-          .ch-cta{margin-top:28px;display:inline-block;padding:15px 44px;border-radius:999px;background:#fff;color:#0f1d45;font-weight:700;letter-spacing:.12em;
+          .ch-cta{margin-top:30px;display:inline-block;width:min(88vw,420px);padding:22px 30px;font-size:clamp(18px,2.6vw,21px);border-radius:999px;background:#fff;color:#0f1d45;font-weight:700;letter-spacing:.12em;
             text-decoration:none;box-shadow:0 10px 30px rgba(8,16,40,.35)}
           .ch-cta:hover{background:#fdf6e8}
         `}</style>
