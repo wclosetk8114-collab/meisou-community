@@ -76,17 +76,29 @@ export default async function Home() {
             <h2 style={{ fontSize: 24 }}>まずは、この2つに登録してください</h2>
             <p className="muted">お知らせ・イベント・一緒に瞑想の声かけは、LINEに届きます。</p>
             <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", marginTop: 16 }}>
-              <a href={SITE.line} target="_blank" rel="noreferrer" className="card" style={{ textDecoration: "none", color: "inherit" }}>
-                <p className="label" style={{ justifyContent: "center" }}><b>1</b> 公式LINE</p>
-                <h3 style={{ margin: "4px 0 6px" }}>くう公式LINEを友だち追加</h3>
-                <p className="muted" style={{ fontSize: 13 }}>村主悠真さん対談アーカイブのプレゼント・毎晩の瞑想リマインド・講座のお知らせ</p>
-                <span className="btn small noarrow" style={{ background: "#06c755", borderColor: "#06c755" }}>友だち追加する</span>
+              <a href={SITE.line} target="_blank" rel="noreferrer" className="card" style={{ textDecoration: "none", color: "inherit", background: "linear-gradient(160deg,#f1fff5,#ffffff)", border: "2px solid #06c755" }}>
+                <p style={{ margin: 0 }}><span style={{ display: "inline-block", background: "#06c755", color: "#fff", borderRadius: 999, padding: "3px 14px", fontSize: 12, fontWeight: 700 }}>1　あなた専用（1対1）</span></p>
+                <h3 style={{ margin: "12px 0 4px" }}>くう公式LINE</h3>
+                <p style={{ margin: "0 0 8px", fontWeight: 600 }}>あなたにだけ届くお知らせ</p>
+                <ul className="muted" style={{ fontSize: 13, textAlign: "left", margin: "0 auto 14px", paddingLeft: 18, maxWidth: 260, lineHeight: 1.8 }}>
+                  <li>毎朝7時の瞑想のお知らせ</li>
+                  <li>瞑想の記録・竜の成長</li>
+                  <li>つっちーへの質問</li>
+                  <li>特典：村主悠真さん対談アーカイブ</li>
+                </ul>
+                <span className="btn noarrow" style={{ background: "#06c755", borderColor: "#06c755", width: "100%" }}>LINEで友だち追加</span>
               </a>
-              <a href={SITE.freeOpenchat} target="_blank" rel="noreferrer" className="card" style={{ textDecoration: "none", color: "inherit" }}>
-                <p className="label" style={{ justifyContent: "center" }}><b>2</b> オープンチャット</p>
-                <h3 style={{ margin: "4px 0 6px" }}>くうのオープンチャットに参加</h3>
-                <p className="muted" style={{ fontSize: 13 }}>イベントの案内・みんなの瞑想のようす（匿名で入れます）</p>
-                <span className="btn small noarrow" style={{ background: "#06c755", borderColor: "#06c755" }}>参加する</span>
+              <a href={SITE.freeOpenchat} target="_blank" rel="noreferrer" className="card" style={{ textDecoration: "none", color: "inherit", background: "linear-gradient(160deg,#eef4ff,#ffffff)", border: "2px solid #3b6db5" }}>
+                <p style={{ margin: 0 }}><span style={{ display: "inline-block", background: "#3b6db5", color: "#fff", borderRadius: 999, padding: "3px 14px", fontSize: 12, fontWeight: 700 }}>2　みんなで（グループ）</span></p>
+                <h3 style={{ margin: "12px 0 4px" }}>くうのオープンチャット</h3>
+                <p style={{ margin: "0 0 8px", fontWeight: 600 }}>みんなが集まる場所</p>
+                <ul className="muted" style={{ fontSize: 13, textAlign: "left", margin: "0 auto 14px", paddingLeft: 18, maxWidth: 260, lineHeight: 1.8 }}>
+                  <li>イベント・講座の案内</li>
+                  <li>みんなの瞑想のようす</li>
+                  <li>1/1からの瞑想31日間チャレンジ</li>
+                  <li>ニックネーム・匿名で入れます</li>
+                </ul>
+                <span className="btn noarrow" style={{ background: "#3b6db5", borderColor: "#3b6db5", width: "100%" }}>オープンチャットに参加</span>
               </a>
             </div>
             {campaign && <p style={{ marginTop: 18 }}><a href="/join-free" className="btn gold">会員の機能を無料ではじめる</a></p>}
