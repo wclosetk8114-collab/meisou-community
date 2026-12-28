@@ -36,37 +36,54 @@ export default function Challenge() {
     <>
       <PublicHeader />
       <section className="ch-hero">
-        <div className="ch-sun" />
-        <svg className="ch-ring" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(255,255,255,.18)" strokeWidth="1" />
-          {Array.from({ length: 31 }).map((_, i) => {
-            const a = (i / 31) * Math.PI * 2 - Math.PI / 2;
-            const x1 = 200 + Math.cos(a) * 172, y1 = 200 + Math.sin(a) * 172;
-            const x2 = 200 + Math.cos(a) * 188, y2 = 200 + Math.sin(a) * 188;
-            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={i === 0 ? "#f3d9a4" : "rgba(255,255,255,.55)"} strokeWidth={i === 0 ? 3 : 1.4} strokeLinecap="round" />;
-          })}
-        </svg>
+        <div className="ch-stars" />
+        <div className="ch-glow" />
+        <div className="ch-horizon" />
         <div className="ch-inner">
-          <p className="ch-en">MEDITATION CHALLENGE</p>
-          <p className="ch-num">31<span>days</span></p>
+          <p className="ch-en">2027 NEW YEAR ・ MEDITATION CHALLENGE</p>
+          <div className="ch-badge">
+            <svg className="ch-ring" viewBox="0 0 300 300" aria-hidden="true">
+              {Array.from({ length: 31 }).map((_, i) => {
+                const a = (i / 31) * Math.PI * 2 - Math.PI / 2;
+                const r1 = 136, r2 = i === 0 ? 148 : 144;
+                return <line key={i} x1={150 + Math.cos(a) * r1} y1={150 + Math.sin(a) * r1} x2={150 + Math.cos(a) * r2} y2={150 + Math.sin(a) * r2}
+                  stroke={i === 0 ? "#f3d9a4" : "rgba(255,255,255,.45)"} strokeWidth={i === 0 ? 2.4 : 1} strokeLinecap="round" />;
+              })}
+            </svg>
+            <div className="ch-num">31<span>DAYS</span></div>
+          </div>
           <h1 className="ch-title">瞑想31日間チャレンジ</h1>
           <p className="ch-copy">新しい年は、静けさからはじめよう。</p>
-          <p className="ch-date">2027.1.1 START　／　参加無料</p>
+          <div className="ch-meta"><span>1.1 → 1.31</span><i /><span>毎日5分</span><i /><span>参加無料</span></div>
+          <a href={SITE.freeOpenchat} target="_blank" rel="noreferrer" className="ch-cta">無料で参加する</a>
         </div>
         <style>{`
-          .ch-hero{position:relative;overflow:hidden;color:#fff;text-align:center;min-height:min(86vh,720px);display:flex;align-items:center;justify-content:center;
-            background:linear-gradient(180deg,#0b1430 0%,#16285a 38%,#3d5f9e 66%,#c9a983 88%,#f1d6a8 100%)}
-          .ch-sun{position:absolute;left:50%;bottom:-260px;width:900px;height:520px;transform:translateX(-50%);border-radius:50%;
-            background:radial-gradient(ellipse at 50% 50%,rgba(255,240,210,.85) 0%,rgba(255,214,160,.35) 35%,rgba(255,214,160,0) 70%);filter:blur(8px)}
-          .ch-ring{position:absolute;left:50%;top:50%;width:min(78vw,520px);height:min(78vw,520px);transform:translate(-50%,-56%);animation:chspin 120s linear infinite}
-          @keyframes chspin{to{transform:translate(-50%,-56%) rotate(360deg)}}
-          .ch-inner{position:relative;padding:60px 20px}
-          .ch-en{font-family:"Cormorant Garamond",serif;letter-spacing:.42em;font-size:12px;color:#f3d9a4;margin:0}
-          .ch-num{font-family:"Cormorant Garamond",serif;font-weight:300;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-size:clamp(110px,22vw,190px);line-height:.9;margin:10px 0 0;letter-spacing:.02em}
-          .ch-num span{display:block;font-size:clamp(14px,2.2vw,18px);letter-spacing:.6em;margin-top:18px;padding-left:.6em;color:rgba(255,255,255,.75);font-style:italic}
-          .ch-title{color:#fff;font-size:clamp(24px,4.6vw,38px);margin:26px 0 10px;letter-spacing:.12em;font-weight:500}
-          .ch-copy{font-family:"Shippori Mincho",serif;font-size:clamp(15px,2.6vw,19px);margin:0;color:rgba(255,255,255,.9);letter-spacing:.08em}
-          .ch-date{display:inline-block;margin:22px 0 0;padding:7px 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:13px;letter-spacing:.16em;background:rgba(255,255,255,.06)}
+          .ch-hero{position:relative;overflow:hidden;color:#fff;text-align:center;min-height:min(92vh,780px);display:flex;align-items:center;justify-content:center;
+            background:linear-gradient(180deg,#070d22 0%,#0f1d45 30%,#24407a 58%,#6f7fa8 76%,#d9b98e 92%,#f4dcb0 100%)}
+          .ch-stars{position:absolute;inset:0 0 40% 0;opacity:.7;
+            background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent 51%),
+            radial-gradient(1.5px 1.5px at 44% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 12%,#fff 50%,transparent 51%),
+            radial-gradient(1px 1px at 78% 26%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 9%,#fff 50%,transparent 51%),
+            radial-gradient(1px 1px at 6% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 44%,#fff 50%,transparent 51%),
+            radial-gradient(1px 1px at 36% 36%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 71% 38%,rgba(255,255,255,.7) 50%,transparent 51%)}
+          .ch-glow{position:absolute;left:50%;bottom:-180px;width:1100px;height:420px;transform:translateX(-50%);border-radius:50%;
+            background:radial-gradient(ellipse at 50% 50%,rgba(255,244,220,.9) 0%,rgba(255,218,168,.4) 30%,rgba(255,218,168,0) 68%);filter:blur(6px)}
+          .ch-horizon{position:absolute;left:0;right:0;bottom:64px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)}
+          .ch-inner{position:relative;padding:72px 20px 110px;display:flex;flex-direction:column;align-items:center}
+          .ch-en{font-family:"Cormorant Garamond",serif;letter-spacing:.38em;font-size:11.5px;color:#f3d9a4;margin:0 0 22px}
+          .ch-badge{position:relative;width:clamp(200px,42vw,260px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+          .ch-ring{position:absolute;inset:0;width:100%;height:100%;animation:chspin 90s linear infinite}
+          @keyframes chspin{to{transform:rotate(360deg)}}
+          .ch-num{font-family:"Cormorant Garamond",serif;font-weight:300;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;
+            font-size:clamp(84px,17vw,112px);line-height:1;letter-spacing:.02em;text-shadow:0 0 30px rgba(255,255,255,.25)}
+          .ch-num span{display:block;font-size:11px;letter-spacing:.7em;padding-left:.7em;margin-top:8px;color:rgba(255,255,255,.7)}
+          .ch-title{color:#fff;font-size:clamp(25px,4.6vw,38px);margin:30px 0 10px;letter-spacing:.14em;font-weight:500}
+          .ch-copy{font-family:"Shippori Mincho",serif;font-size:clamp(15px,2.4vw,18px);margin:0;color:rgba(255,255,255,.88);letter-spacing:.1em}
+          .ch-meta{display:flex;align-items:center;gap:14px;margin:26px 0 0;font-size:13px;letter-spacing:.14em;color:rgba(255,255,255,.9)}
+          .ch-meta i{width:4px;height:4px;border-radius:50%;background:#f3d9a4;display:inline-block}
+          .ch-cta{margin-top:28px;display:inline-block;padding:15px 44px;border-radius:999px;background:#fff;color:#0f1d45;font-weight:700;letter-spacing:.12em;
+            text-decoration:none;box-shadow:0 10px 30px rgba(8,16,40,.35)}
+          .ch-cta:hover{background:#fdf6e8}
         `}</style>
       </section>
       <main className="narrow" style={{ paddingTop: 36, paddingBottom: 60, maxWidth: 760 }}>
