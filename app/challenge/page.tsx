@@ -70,7 +70,7 @@ export default function Challenge() {
             background:radial-gradient(ellipse at 50% 50%,rgba(255,244,220,.9) 0%,rgba(255,218,168,.4) 30%,rgba(255,218,168,0) 68%);filter:blur(6px)}
           .ch-horizon{position:absolute;left:0;right:0;bottom:64px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)}
           .ch-inner{position:relative;padding:72px 20px 110px;display:flex;flex-direction:column;align-items:center}
-          .ch-en{font-family:"Cormorant Garamond",serif;letter-spacing:.38em;font-size:11.5px;color:#f3d9a4;margin:0 0 22px}
+          .ch-en{font-family:"Cormorant Garamond",serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;letter-spacing:.38em;font-size:11.5px;color:#f3d9a4;margin:0 0 22px}
           .ch-badge{position:relative;width:clamp(200px,42vw,260px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
           .ch-ring{position:absolute;inset:0;width:100%;height:100%;animation:chspin 90s linear infinite}
           @keyframes chspin{to{transform:rotate(360deg)}}
