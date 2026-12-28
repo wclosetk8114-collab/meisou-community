@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 export const metadata = {
   title: `1月1日スタート 瞑想31日間チャレンジ（無料）｜${SITE.name}`,
   description: "2027年1月1日から31日間、毎日5分の瞑想をみんなで続ける無料チャレンジ。参加は無料のLINEオープンチャットから。",
-  openGraph: { title: "1月1日スタート 瞑想31日間チャレンジ（無料）", description: "毎日5分、31日間。みんなで続ける瞑想チャレンジ。", images: ["/challenge/kv.webp"] },
+  openGraph: { title: "1月1日スタート 瞑想31日間チャレンジ（無料）", description: "毎日5分、31日間。みんなで続ける瞑想チャレンジ。" },
 };
 
 const Join = ({ wide }: { wide?: boolean }) => (
@@ -35,19 +35,39 @@ export default function Challenge() {
   return (
     <>
       <PublicHeader />
-      <section style={{ position: "relative", overflow: "hidden", color: "#fff", textAlign: "center" }}>
-        <picture>
-          <source media="(max-width: 640px)" srcSet="/challenge/kv-sp.webp" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/challenge/kv.webp" alt="夜明けの丘で瞑想する人と、31日をあらわす光の道" style={{ display: "block", width: "100%", height: "min(88vh, 760px)", objectFit: "cover", objectPosition: "center bottom" }} />
-        </picture>
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,18,44,.55) 0%, rgba(10,18,44,.15) 45%, rgba(10,18,44,0) 70%)" }} />
-        <div style={{ position: "absolute", left: 0, right: 0, top: "clamp(28px, 7vh, 72px)", padding: "0 20px" }}>
-          <p className="en" style={{ color: "#f3dfae" }}>31 DAYS MEDITATION CHALLENGE</p>
-          <p style={{ display: "inline-block", margin: "14px 0 0", padding: "4px 16px", border: "1px solid rgba(255,255,255,.6)", borderRadius: 999, fontSize: 13, letterSpacing: ".12em" }}>2027.1.1 START・参加無料</p>
-          <h1 style={{ color: "#fff", fontSize: "clamp(30px,6vw,54px)", margin: "16px 0 10px", textShadow: "0 2px 18px rgba(0,0,0,.35)" }}>瞑想31日間チャレンジ</h1>
-          <p className="mincho" style={{ color: "#fff", fontSize: "clamp(17px,3vw,24px)", margin: 0, textShadow: "0 2px 12px rgba(0,0,0,.4)" }}>新しい年は、静けさからはじめよう。</p>
+      <section className="ch-hero">
+        <div className="ch-sun" />
+        <svg className="ch-ring" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(255,255,255,.18)" strokeWidth="1" />
+          {Array.from({ length: 31 }).map((_, i) => {
+            const a = (i / 31) * Math.PI * 2 - Math.PI / 2;
+            const x1 = 200 + Math.cos(a) * 172, y1 = 200 + Math.sin(a) * 172;
+            const x2 = 200 + Math.cos(a) * 188, y2 = 200 + Math.sin(a) * 188;
+            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={i === 0 ? "#f3d9a4" : "rgba(255,255,255,.55)"} strokeWidth={i === 0 ? 3 : 1.4} strokeLinecap="round" />;
+          })}
+        </svg>
+        <div className="ch-inner">
+          <p className="ch-en">MEDITATION CHALLENGE</p>
+          <p className="ch-num">31<span>days</span></p>
+          <h1 className="ch-title">瞑想31日間チャレンジ</h1>
+          <p className="ch-copy">新しい年は、静けさからはじめよう。</p>
+          <p className="ch-date">2027.1.1 START　／　参加無料</p>
         </div>
+        <style>{`
+          .ch-hero{position:relative;overflow:hidden;color:#fff;text-align:center;min-height:min(86vh,720px);display:flex;align-items:center;justify-content:center;
+            background:linear-gradient(180deg,#0b1430 0%,#16285a 38%,#3d5f9e 66%,#c9a983 88%,#f1d6a8 100%)}
+          .ch-sun{position:absolute;left:50%;bottom:-38%;width:120vmax;height:120vmax;transform:translateX(-50%);border-radius:50%;
+            background:radial-gradient(circle at 50% 50%,rgba(255,236,200,.55) 0%,rgba(255,214,160,.18) 22%,rgba(255,214,160,0) 42%)}
+          .ch-ring{position:absolute;left:50%;top:50%;width:min(78vw,520px);height:min(78vw,520px);transform:translate(-50%,-54%);animation:chspin 120s linear infinite}
+          @keyframes chspin{to{transform:translate(-50%,-54%) rotate(360deg)}}
+          .ch-inner{position:relative;padding:60px 20px}
+          .ch-en{font-family:"Cormorant Garamond",serif;letter-spacing:.42em;font-size:12px;color:#f3d9a4;margin:0}
+          .ch-num{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(110px,22vw,190px);line-height:.9;margin:10px 0 0;letter-spacing:.02em}
+          .ch-num span{display:block;font-size:clamp(14px,2.2vw,18px);letter-spacing:.6em;margin-top:6px;color:rgba(255,255,255,.75);font-style:italic}
+          .ch-title{color:#fff;font-size:clamp(24px,4.6vw,38px);margin:26px 0 10px;letter-spacing:.12em;font-weight:500}
+          .ch-copy{font-family:"Shippori Mincho",serif;font-size:clamp(15px,2.6vw,19px);margin:0;color:rgba(255,255,255,.9);letter-spacing:.08em}
+          .ch-date{display:inline-block;margin:22px 0 0;padding:7px 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:13px;letter-spacing:.16em;background:rgba(255,255,255,.06)}
+        `}</style>
       </section>
       <main className="narrow" style={{ paddingTop: 36, paddingBottom: 60, maxWidth: 760 }}>
         <section style={{ textAlign: "center" }}>
